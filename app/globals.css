@@ -1,57 +1,123 @@
-@import url('https://fonts.googleapis.com/css2?family=Story+Script&display=swap');
 @import "tailwindcss";
 
-@theme {
-  --font-serif: var(--font-serif), "Playfair Display", Georgia, serif;
-  --font-display: var(--font-display), "Oswald", "Bebas Neue", sans-serif;
-  --font-sans: var(--font-sans), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-story: "Story Script", cursive;
+@theme inline {
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
-  --color-gold-50: #faf6ed;
-  --color-gold-100: #f4ecda;
-  --color-gold-200: #ebd8b1;
-  --color-gold-300: #dfc07a;
-  --color-gold-400: #d4a743;
-  --color-gold-500: #c59b3f;
-  --color-gold-600: #9e7527;
-  --color-champagne: #f5efeb;
-  --color-amber-glow: #e2b86e;
-  --color-luxury-bg: #0c0b0a;
-  --color-luxury-dark: #121110;
-  --color-luxury-card: #181614;
+  --color-obsidian: #0D0B09;
+  --color-surface: #161310;
+  --color-ivory: #F3EFE6;
+  --color-muted: #9A9288;
+  --color-champagne: #C8A96A;
 }
 
 :root {
-  --background: #0c0b0a;
-  --foreground: #f5efeb;
+  --background: #0D0B09;
+  --foreground: #F3EFE6;
+  --surface: #161310;
+  --muted: #9A9288;
+  --accent: #C8A96A;
+}
+
+html {
+  background-color: #0D0B09;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(200, 169, 106, 0.4) #0D0B09;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0D0B09;
+  border: none;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 169, 106, 0.35);
+  border-radius: 0px;
+  transition: background-color 0.25s ease;
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background: #C8A96A;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  overflow-x: hidden;
-  letter-spacing: -0.01em;
+  background-color: #0D0B09;
+  color: #F3EFE6;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Explicit font family utilities for bulletproof fallback */
 .font-serif {
-  font-family: var(--font-serif), "Playfair Display", Georgia, serif;
-}
-
-.font-display {
-  font-family: var(--font-display), "Oswald", "Bebas Neue", sans-serif;
-}
-
-.font-sans {
-  font-family: var(--font-sans), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-}
-
-.font-story {
-  font-family: "Story Script", cursive;
+  font-family: var(--font-serif, "Playfair Display"), Georgia, serif;
 }
 
 ::selection {
-  background: rgba(223, 192, 122, 0.3);
-  color: #ffffff;
+  background: rgba(200, 169, 106, 0.28);
+  color: #F3EFE6;
+}
+
+/* Crisp focus state for keyboard accessibility */
+:focus-visible {
+  outline: 1px solid #C8A96A;
+  outline-offset: 3px;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

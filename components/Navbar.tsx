@@ -1,242 +1,260 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import gsap from "gsap";
-import { SearchIcon, HeartIcon, BagIcon } from "./icons";
+import { usePathname, useRouter } from "next/navigation";
+import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
+import { useSmoothScroll } from "@/components/SmoothScrollProvider";
+import { useAtelierStore } from "@/components/AtelierStoreProvider";
 
-interface NavbarProps {
-  activeTab?: string;
-}
+type NavSectionId = "hero" | "shop" | "collections" | "about";
 
-export function Navbar({ activeTab = "HOME" }: NavbarProps) {
+const NAV_ITEMS: { id: NavSectionId; label: string; target: string }[] = [
+  { id: "hero", label: "HOME", target: "#hero" },
+  { id: "shop", label: "SHOP", target: "#shop" },
+  { id: "collections", label: "COLLECTIONS", target: "#collections" },
+  { id: "about", label: "ABOUT", target: "#about" },
+];
+
+export function Navbar() {
+  const { scrollTo } = useSmoothScroll();
+  const pathname = usePathname();
+  const router = useRouter();
+  const {
+    bagCount,
+    wishlistIds,
+    signedInEmail,
+    setActivePanel,
+    activePanel,
+  } = useAtelierStore();
+
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<NavSectionId>("hero");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const headerRef = useRef<HTMLElement | null>(null);
-  const navItems = ["HOME", "SHOP", "ABOUT", "COLLECTIONS"];
+
+  const effectiveActiveSection: NavSectionId =
+    pathname.startsWith("/product") ? "shop" : activeSection;
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".navbar-brand",
-        { x: -20, opacity: 0 },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 0.9,
-          ease: "power2.out",
-          delay: 0.1,
-          clearProps: "all",
-        }
-      );
-
-      gsap.fromTo(
-        ".navbar-links",
-        { y: -15, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.9,
-          ease: "power2.out",
-          delay: 0.2,
-          clearProps: "all",
-        }
-      );
-
-      gsap.fromTo(
-        ".navbar-actions",
-        { x: 20, opacity: 0 },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 0.9,
-          ease: "power2.out",
-          delay: 0.25,
-          clearProps: "all",
-        }
-      );
-    }, headerRef);
-
-    return () => ctx.revert();
+    const onScroll = () => {
+      setScrolled(window.scrollY > 80);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (pathname !== "/") return;
+    const sections: NavSectionId[] = ["hero", "shop", "collections", "about"];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id as NavSectionId;
+            if (sections.includes(id)) {
+              setActiveSection(id);
+            }
+          }
+        });
+      },
+      {
+        rootMargin: "-40% 0px -45% 0px",
+        threshold: 0.01,
+      }
+    );
+
+    sections.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  const handleNavClick = (id: NavSectionId, target: string) => {
+    setActiveSection(id);
+    setMobileMenuOpen(false);
+    if (pathname !== "/") {
+      router.push(id === "hero" ? "/" : `/${target}`);
+      return;
+    }
+    scrollTo(target, id === "hero" || id === "shop" ? 0 : -20);
+  };
+
   return (
-    <header
-      ref={headerRef}
-      className="absolute top-0 left-0 right-0 z-50 w-full pt-4 sm:pt-5 pb-3 sm:pb-4 transition-all duration-300"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 flex items-center justify-between">
-        {/* Brand Logo & Name */}
-        <Link
-          href="/"
-          className="navbar-brand flex items-center gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC07A] rounded-lg p-1"
-          aria-label="Aire bliss Home"
-        >
-          <div className="relative w-8 h-8 md:w-9 md:h-9 flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+    <>
+      <header
+        className={`fixed top-0 inset-x-0 z-50 transition-colors duration-500 ${
+          scrolled || mobileMenuOpen
+            ? "bg-[#0D0B09]/80 backdrop-blur-md border-b border-[#F3EFE6]/10"
+            : "bg-transparent border-b border-transparent"
+        }`}
+      >
+        <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6 sm:px-10 lg:px-14">
+          {/* Left: Emblem + Wordmark */}
+          <button
+            type="button"
+            onClick={() => handleNavClick("hero", "#hero")}
+            className="flex items-center gap-3 text-left cursor-pointer group"
+            aria-label="Aire Bliss — Return to top"
+          >
             <Image
               src="/logo.png"
-              alt="Aire bliss emblem"
-              fill
-              sizes="36px"
-              priority
-              className="object-contain"
+              alt="Aire Bliss crest"
+              width={28}
+              height={28}
+              className="h-7 w-7 object-contain transition-transform duration-500 group-hover:scale-105"
             />
-          </div>
-          <span className="font-serif text-xl sm:text-2xl md:text-[24px] font-normal tracking-wide text-[#E5C378] group-hover:text-[#F3ECE2] transition-colors duration-200 whitespace-nowrap">
-            Aire bliss
-          </span>
-        </Link>
-
-        {/* Center Desktop Navigation */}
-        <nav
-          className="navbar-links hidden lg:flex items-center gap-8 lg:gap-11"
-          aria-label="Main Navigation"
-        >
-          {navItems.map((item) => {
-            const isActive = item === activeTab;
-            return (
-              <div key={item} className="flex flex-col items-center">
-                <Link
-                  href={`#${item.toLowerCase()}`}
-                  className={`text-[12px] lg:text-[13px] tracking-[0.22em] font-medium transition-colors duration-200 uppercase py-1 ${
-                    isActive
-                      ? "text-[#F5EFEB] font-semibold"
-                      : "text-neutral-400 hover:text-[#DFC07A]"
-                  }`}
-                >
-                  {item}
-                </Link>
-                {isActive && (
-                  <div
-                    className="flex items-center justify-center w-7 h-1 mt-0.5 relative"
-                    aria-hidden="true"
-                  >
-                    <div className="w-6 h-[1px] bg-[#DFC07A]/90" />
-                    <div className="absolute w-1 h-1 rounded-full bg-[#DFC07A]" />
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </nav>
-
-        {/* Right Desktop Actions */}
-        <div className="navbar-actions flex items-center gap-2 sm:gap-4 lg:gap-6 text-neutral-300">
-          {/* Search Icon */}
-          <button
-            type="button"
-            className="p-1.5 rounded-full hover:text-[#DFC07A] hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#DFC07A]"
-            aria-label="Search fragrances"
-          >
-            <SearchIcon className="w-[18px] h-[18px] lg:w-5 lg:h-5" />
-          </button>
-
-          {/* Wishlist Icon */}
-          <button
-            type="button"
-            className="p-1.5 rounded-full hover:text-[#DFC07A] hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#DFC07A]"
-            aria-label="View saved fragrances wishlist"
-          >
-            <HeartIcon className="w-[18px] h-[18px] lg:w-5 lg:h-5" />
-          </button>
-
-          {/* Cart Icon with Counter */}
-          <button
-            type="button"
-            className="p-1.5 rounded-full hover:text-[#DFC07A] hover:bg-white/5 transition-colors relative focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#DFC07A]"
-            aria-label="Shopping bag with 2 items"
-          >
-            <BagIcon className="w-[18px] h-[18px] lg:w-5 lg:h-5" />
-            <span
-              className="absolute -top-1 -right-1 bg-[#D4AF37] text-black text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-sm"
-              aria-hidden="true"
-            >
-              2
+            <span className="font-serif text-[22px] sm:text-[24px] font-normal tracking-[0.04em] text-[#F3EFE6] leading-none">
+              Aire Bliss
             </span>
           </button>
 
-          {/* Divider */}
-          <div className="hidden lg:block h-4 w-px bg-neutral-700/70" />
-
-          {/* Sign In Pill Button */}
-          <button
-            type="button"
-            className="hidden lg:inline-flex items-center justify-center px-4 sm:px-5 py-1.5 border border-neutral-700 hover:border-[#DFC07A] rounded-full text-[11px] font-medium tracking-[0.16em] uppercase text-neutral-200 hover:text-white hover:bg-white/5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC07A]"
+          {/* Center: Editorial Navigation */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden md:flex items-center gap-9 lg:gap-12"
           >
-            SIGN IN
-          </button>
-
-          {/* Mobile Menu Toggle Button */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-neutral-300 hover:text-[#DFC07A] focus-visible:outline-none"
-            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={mobileMenuOpen}
-          >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              {mobileMenuOpen ? (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              ) : (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              )}
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Drawer Menu */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden mt-4 pt-4 pb-6 px-6 bg-[#12110e]/95 backdrop-blur-xl border border-neutral-800/80 rounded-2xl flex flex-col gap-4 shadow-2xl animate-in fade-in slide-in-from-top-2 duration-200">
-          <nav className="flex flex-col gap-3" aria-label="Mobile Navigation">
-            {navItems.map((item) => {
-              const isActive = item === activeTab;
+            {NAV_ITEMS.map((item) => {
+              const isActive = effectiveActiveSection === item.id;
               return (
-                <Link
-                  key={item}
-                  href={`#${item.toLowerCase()}`}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`text-sm tracking-[0.2em] uppercase py-2 px-3 rounded-lg transition-colors ${
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleNavClick(item.id, item.target)}
+                  className={`relative py-1 text-[11px] font-sans uppercase tracking-[0.2em] transition-colors duration-300 cursor-pointer ${
                     isActive
-                      ? "text-[#DFC07A] bg-white/5 font-semibold"
-                      : "text-neutral-400 hover:text-[#DFC07A]"
+                      ? "text-[#F3EFE6]"
+                      : "text-[#9A9288] hover:text-[#F3EFE6]"
                   }`}
                 >
-                  {item}
-                </Link>
+                  {item.label}
+                  <span
+                    className={`absolute left-0 -bottom-0.5 h-[1px] bg-[#C8A96A] transition-all duration-300 ${
+                      isActive ? "w-full opacity-100" : "w-0 opacity-0"
+                    }`}
+                  />
+                </button>
               );
             })}
           </nav>
-          <div className="pt-3 border-t border-neutral-800 flex items-center justify-between">
+
+          {/* Right: Utility Actions */}
+          <div className="flex items-center gap-4 sm:gap-5">
             <button
               type="button"
-              className="w-full py-2.5 border border-neutral-700 hover:border-[#DFC07A] rounded-full text-xs font-medium tracking-[0.16em] uppercase text-neutral-200 hover:text-white text-center transition"
+              onClick={() =>
+                setActivePanel(activePanel === "search" ? null : "search")
+              }
+              aria-label="Search fragrances"
+              aria-expanded={activePanel === "search"}
+              className="p-2 text-[#F3EFE6]/85 hover:text-[#C8A96A] transition-colors duration-300 cursor-pointer"
             >
-              SIGN IN
+              <Search className="h-[17px] w-[17px]" strokeWidth={1.35} />
+            </button>
+
+            <button
+              type="button"
+              onClick={() =>
+                setActivePanel(activePanel === "wishlist" ? null : "wishlist")
+              }
+              aria-label={`Saved fragrances (${wishlistIds.length})`}
+              aria-expanded={activePanel === "wishlist"}
+              className="relative p-2 text-[#F3EFE6]/85 hover:text-[#C8A96A] transition-colors duration-300 cursor-pointer"
+            >
+              <Heart className="h-[17px] w-[17px]" strokeWidth={1.35} />
+              {wishlistIds.length > 0 && (
+                <span className="absolute top-1 right-1 flex h-[14px] min-w-[14px] items-center justify-center rounded-none bg-[#C8A96A] px-0.5 text-[9px] font-medium leading-none text-[#0D0B09] tabular-nums">
+                  {wishlistIds.length}
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() =>
+                setActivePanel(activePanel === "bag" ? null : "bag")
+              }
+              aria-label={`Shopping bag (${bagCount} items)`}
+              aria-expanded={activePanel === "bag"}
+              className="flex items-center gap-1.5 p-2 text-[#F3EFE6]/85 hover:text-[#C8A96A] transition-colors duration-300 cursor-pointer"
+            >
+              <ShoppingBag className="h-[17px] w-[17px]" strokeWidth={1.35} />
+              <span
+                className={`flex h-[16px] min-w-[16px] items-center justify-center rounded-none px-1 text-[9px] font-medium leading-none tabular-nums transition-colors ${
+                  bagCount > 0
+                    ? "bg-[#C8A96A] text-[#0D0B09]"
+                    : "border border-[#F3EFE6]/25 bg-[#0D0B09] text-[#F3EFE6]"
+                }`}
+              >
+                {bagCount}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() =>
+                setActivePanel(activePanel === "signin" ? null : "signin")
+              }
+              className="hidden sm:inline-block border-l border-[#F3EFE6]/12 pl-5 text-[11px] font-sans uppercase tracking-[0.2em] text-[#F3EFE6]/90 hover:text-[#C8A96A] transition-colors duration-300 cursor-pointer"
+            >
+              {signedInEmail ? "ATELIER" : "SIGN IN"}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileMenuOpen}
+              className="p-2 text-[#F3EFE6] md:hidden cursor-pointer"
+            >
+              {mobileMenuOpen ? (
+                <X className="h-5 w-5" strokeWidth={1.35} />
+              ) : (
+                <Menu className="h-5 w-5" strokeWidth={1.35} />
+              )}
             </button>
           </div>
         </div>
-      )}
-    </header>
+
+        {/* Mobile Editorial Navigation Drawer */}
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-[#F3EFE6]/12 bg-[#0D0B09] px-6 py-8">
+            <nav aria-label="Mobile navigation" className="flex flex-col">
+              {NAV_ITEMS.map((item) => {
+                const isActive = effectiveActiveSection === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleNavClick(item.id, item.target)}
+                    className={`flex items-center justify-between border-b border-[#F3EFE6]/12 py-4 text-left text-[11px] font-sans uppercase tracking-[0.22em] cursor-pointer ${
+                      isActive ? "text-[#C8A96A]" : "text-[#F3EFE6]"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <span className="font-serif italic text-sm text-[#9A9288]">
+                      →
+                    </span>
+                  </button>
+                );
+              })}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setActivePanel("signin");
+                }}
+                className="flex items-center justify-between pt-5 text-left text-[11px] font-sans uppercase tracking-[0.22em] text-[#9A9288] hover:text-[#F3EFE6] cursor-pointer"
+              >
+                <span>{signedInEmail ? "ATELIER MEMBER" : "SIGN IN"}</span>
+                <span>→</span>
+              </button>
+            </nav>
+          </div>
+        )}
+      </header>
+    </>
   );
 }
