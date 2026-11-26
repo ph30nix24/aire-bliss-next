@@ -41,14 +41,18 @@ interface AtelierStoreContextValue {
   bestSellerFilter: BestSellerFilter;
   lastAddedName: string | null;
   signedInEmail: string | null;
+  signedInName: string | null;
+  pendingVerificationEmail: string | null;
+  pendingVerificationName: string | null;
   setActivePanel: (panel: ActivePanel) => void;
   setActiveChapter: (chapter: CollectionChapterId) => void;
   setBestSellerFilter: (filter: BestSellerFilter) => void;
+  setPendingVerification: (email: string | null, name?: string | null) => void;
   addToBag: (id: string, openDrawer?: boolean, options?: AddToBagOptions) => void;
   updateBagQty: (lineKey: string, delta: number) => void;
   removeFromBag: (lineKey: string) => void;
   toggleWishlist: (id: string) => void;
-  signIn: (email: string) => void;
+  signIn: (email: string, name?: string) => void;
   signOut: () => void;
 }
 
@@ -74,6 +78,21 @@ export function AtelierStoreProvider({ children }: { children: ReactNode }) {
     useState<BestSellerFilter>("ALL");
   const [lastAddedName, setLastAddedName] = useState<string | null>(null);
   const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
+  const [signedInName, setSignedInName] = useState<string | null>(null);
+  const [pendingVerificationEmail, setPendingVerificationEmail] = useState<
+    string | null
+  >(null);
+  const [pendingVerificationName, setPendingVerificationName] = useState<
+    string | null
+  >(null);
+
+  const setPendingVerification = useCallback(
+    (email: string | null, name?: string | null) => {
+      setPendingVerificationEmail(email ? email.trim() : null);
+      setPendingVerificationName(name ? name.trim() : null);
+    },
+    []
+  );
 
   const addToBag = useCallback(
     (id: string, openDrawer = true, options?: AddToBagOptions) => {
@@ -130,12 +149,18 @@ export function AtelierStoreProvider({ children }: { children: ReactNode }) {
     );
   }, []);
 
-  const signIn = useCallback((email: string) => {
+  const signIn = useCallback((email: string, name?: string) => {
     setSignedInEmail(email.trim());
+    if (name && name.trim()) {
+      setSignedInName(name.trim());
+    }
+    setPendingVerificationEmail(null);
+    setPendingVerificationName(null);
   }, []);
 
   const signOut = useCallback(() => {
     setSignedInEmail(null);
+    setSignedInName(null);
   }, []);
 
   const bagCount = useMemo(
@@ -163,9 +188,13 @@ export function AtelierStoreProvider({ children }: { children: ReactNode }) {
       bestSellerFilter,
       lastAddedName,
       signedInEmail,
+      signedInName,
+      pendingVerificationEmail,
+      pendingVerificationName,
       setActivePanel,
       setActiveChapter,
       setBestSellerFilter,
+      setPendingVerification,
       addToBag,
       updateBagQty,
       removeFromBag,
@@ -183,6 +212,10 @@ export function AtelierStoreProvider({ children }: { children: ReactNode }) {
       bestSellerFilter,
       lastAddedName,
       signedInEmail,
+      signedInName,
+      pendingVerificationEmail,
+      pendingVerificationName,
+      setPendingVerification,
       addToBag,
       updateBagQty,
       removeFromBag,

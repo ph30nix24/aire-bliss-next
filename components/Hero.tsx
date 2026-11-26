@@ -121,7 +121,7 @@ export function Hero() {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative w-full h-[100svh] min-h-[640px] overflow-hidden bg-[#0D0B09]"
+      className="relative w-full h-svh min-h-160 overflow-hidden bg-obsidian"
     >
       {/* Full-Bleed Background Media Wrapper (zero borders/padding) */}
       <div className="absolute inset-0 w-full h-full overflow-hidden">
@@ -159,50 +159,50 @@ export function Hero() {
         {/* Left-to-Right Dark Gradient Vignette */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0D0B09]/95 via-[#0D0B09]/70 via-55% to-transparent"
+          className="pointer-events-none absolute inset-0 bg-linear-to-r from-obsidian/95 via-obsidian/70 via-55% to-transparent"
         />
 
         {/* Top Navbar Readability Scrim */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#0D0B09]/60 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-linear-to-b from-obsidian/60 to-transparent"
         />
 
         {/* Bottom Fade into Obsidian Canvas */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#0D0B09] via-[#0D0B09]/35 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-linear-to-t from-obsidian via-obsidian/35 to-transparent"
         />
 
         {/* Scroll Exit #0D0B09 Melt Overlay */}
         <div
           ref={scrollOverlayRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[#0D0B09] opacity-0 will-change-[opacity]"
+          className="pointer-events-none absolute inset-0 bg-obsidian opacity-0 will-change-[opacity]"
         />
       </div>
 
       {/* Editorial Copy Block */}
-      <div className="relative z-10 mx-auto flex h-full max-w-[1440px] flex-col justify-end md:justify-center px-6 sm:px-10 lg:px-14 pb-24 pt-28 md:pb-0">
-        <div ref={copyRef} className="max-w-[660px]">
+      <div className="relative z-10 mx-auto flex h-full max-w-360 flex-col justify-end md:justify-center px-6 sm:px-10 lg:px-14 pb-24 pt-28 md:pb-0">
+        <div ref={copyRef} className="max-w-165">
           <p
             data-hero-reveal
-            className="mb-5 text-[11px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]"
+            className="mb-5 text-[11px] font-sans uppercase tracking-[0.22em] text-champagne"
           >
             — CRAFTED IN INDIA · FINE FRAGRANCE HOUSE
           </p>
 
           <h1
             data-hero-reveal
-            className="font-serif font-normal text-[clamp(2.8rem,6.4vw,5.6rem)] leading-[1.02] tracking-[-0.025em] text-[#F3EFE6]"
+            className="font-serif font-normal text-[clamp(2.8rem,6.4vw,5.6rem)] leading-[1.02] tracking-tight text-ivory"
           >
             A fragrance that feels like{" "}
-            <span className="italic text-[#C8A96A]">you.</span>
+            <span className="italic text-champagne">you.</span>
           </h1>
 
           <p
             data-hero-reveal
-            className="mt-6 max-w-[490px] text-[15px] sm:text-base font-light leading-relaxed text-[#F3EFE6]/80"
+            className="mt-6 max-w-122.5 text-[15px] sm:text-base font-light leading-relaxed text-ivory/80"
           >
             A modern Eau de Parfum crafted with hand-harvested botanicals and
             warm amber notes, made to linger from dawn until night.
@@ -210,7 +210,7 @@ export function Hero() {
 
           <p
             data-hero-reveal
-            className="mt-6 text-[11px] font-sans uppercase tracking-[0.2em] text-[#9A9288] whitespace-pre-wrap"
+            className="mt-6 text-[11px] font-sans uppercase tracking-[0.2em] text-muted whitespace-pre-wrap"
           >
             {"SOLAR BERGAMOT  ·  DAMASK ROSE  ·  SMOKED AMBER"}
           </p>
@@ -222,7 +222,7 @@ export function Hero() {
             <button
               type="button"
               onClick={() => scrollTo("#collections", -20)}
-              className="rounded-none bg-[#F3EFE6] px-7 py-4 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-[#0D0B09] transition-colors duration-300 hover:bg-[#C8A96A] cursor-pointer"
+              className="rounded-none bg-ivory px-7 py-4 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-obsidian transition-colors duration-300 hover:bg-champagne cursor-pointer"
             >
               EXPLORE COLLECTIONS →
             </button>
@@ -230,7 +230,7 @@ export function Hero() {
             <button
               type="button"
               onClick={() => scrollTo("#signature-story", 0)}
-              className="border-b border-[#F3EFE6]/50 pb-1 text-[11px] font-sans uppercase tracking-[0.2em] text-[#F3EFE6] transition-colors duration-300 hover:border-[#C8A96A] hover:text-[#C8A96A] cursor-pointer"
+              className="border-b border-ivory/50 pb-1 text-[11px] font-sans uppercase tracking-[0.2em] text-ivory transition-colors duration-300 hover:border-champagne hover:text-champagne cursor-pointer"
             >
               DISCOVERY SET
             </button>
@@ -244,7 +244,7 @@ export function Hero() {
           type="button"
           onClick={handleToggleMute}
           aria-label={isMuted ? "Unmute campaign film" : "Mute campaign film"}
-          className="flex items-center gap-2 rounded-none border border-[#F3EFE6]/20 bg-[#0D0B09]/65 backdrop-blur-sm px-3.5 py-2 text-[10px] font-sans uppercase tracking-[0.2em] text-[#F3EFE6] transition-colors duration-300 hover:border-[#C8A96A] hover:text-[#C8A96A] cursor-pointer"
+          className="flex items-center gap-2 rounded-none border border-ivory/20 bg-obsidian/65 backdrop-blur-sm px-3.5 py-2 text-[10px] font-sans uppercase tracking-[0.2em] text-ivory transition-colors duration-300 hover:border-champagne hover:text-champagne cursor-pointer"
         >
           {isMuted ? (
             <VolumeX className="h-3.5 w-3.5" strokeWidth={1.35} />
@@ -258,7 +258,7 @@ export function Hero() {
           type="button"
           onClick={handleTogglePlay}
           aria-label={isPlaying ? "Pause campaign film" : "Play campaign film"}
-          className="flex items-center gap-2 rounded-none border border-[#F3EFE6]/20 bg-[#0D0B09]/65 backdrop-blur-sm px-3.5 py-2 text-[10px] font-sans uppercase tracking-[0.2em] text-[#F3EFE6] transition-colors duration-300 hover:border-[#C8A96A] hover:text-[#C8A96A] cursor-pointer"
+          className="flex items-center gap-2 rounded-none border border-ivory/20 bg-obsidian/65 backdrop-blur-sm px-3.5 py-2 text-[10px] font-sans uppercase tracking-[0.2em] text-ivory transition-colors duration-300 hover:border-champagne hover:text-champagne cursor-pointer"
         >
           {isPlaying ? (
             <Pause className="h-3.5 w-3.5" strokeWidth={1.35} />

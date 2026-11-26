@@ -132,15 +132,15 @@ export function SignatureStory() {
     <section
       id="signature-story"
       ref={sectionRef}
-      className="relative w-full border-t border-[#F3EFE6]/12 bg-[#0D0B09]"
+      className="relative w-full border-t border-ivory/12 bg-obsidian"
     >
       {/* DESKTOP: Pinned 50/50 Split Showcase (300vh total scroll span) */}
       <div
         ref={pinRef}
-        className="hidden md:grid grid-cols-2 h-[100svh] w-full overflow-hidden border-b border-[#F3EFE6]/12"
+        className="hidden md:grid grid-cols-2 h-svh w-full overflow-hidden border-b border-ivory/12"
       >
         {/* Left 50%: Full-Height Clip-Path Image Stack */}
-        <div className="relative h-full w-full overflow-hidden border-r border-[#F3EFE6]/12 bg-[#161310]">
+        <div className="relative h-full w-full overflow-hidden border-r border-ivory/12 bg-surface">
           {SIGNATURE_STORIES.map((story, idx) => (
             <div
               key={story.id}
@@ -163,13 +163,13 @@ export function SignatureStory() {
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D0B09]/70 via-transparent to-[#0D0B09]/25"
+                className="pointer-events-none absolute inset-0 bg-linear-to-t from-obsidian/70 via-transparent to-obsidian/25"
               />
               <div className="absolute bottom-8 left-10 z-10">
-                <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]">
+                <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-champagne">
                   EDITION {story.index} / 03
                 </p>
-                <p className="mt-1 font-serif italic text-2xl text-[#F3EFE6]">
+                <p className="mt-1 font-serif italic text-2xl text-ivory">
                   {story.name}
                 </p>
               </div>
@@ -178,7 +178,7 @@ export function SignatureStory() {
         </div>
 
         {/* Right 50%: Synced Fragrance Narrative + Vertical Progress Bar */}
-        <div className="relative flex h-full w-full items-center bg-[#0D0B09] px-10 lg:px-16 xl:px-20">
+        <div className="relative flex h-full w-full items-center bg-obsidian px-10 lg:px-16 xl:px-20">
           <div className="flex w-full items-stretch gap-10 lg:gap-12">
             {/* Vertical Progress Track & Interactive Chapter Index */}
             <div className="flex flex-col items-center justify-between py-2 shrink-0">
@@ -191,8 +191,8 @@ export function SignatureStory() {
                     aria-label={`View ${story.name}`}
                     className={`text-[10px] font-sans tracking-[0.22em] transition-colors cursor-pointer ${
                       activeIndex === idx
-                        ? "text-[#C8A96A]"
-                        : "text-[#9A9288] hover:text-[#F3EFE6]"
+                        ? "text-champagne"
+                        : "text-muted hover:text-ivory"
                     }`}
                   >
                     {story.index}
@@ -200,61 +200,61 @@ export function SignatureStory() {
                 ))}
               </div>
 
-              <div className="relative my-6 w-[1px] flex-1 min-h-[120px] bg-[#F3EFE6]/12 overflow-hidden">
+              <div className="relative my-6 w-px flex-1 min-h-30 bg-ivory/12 overflow-hidden">
                 <div
                   ref={progressBarRef}
-                  className="absolute inset-x-0 top-0 h-full w-full origin-top bg-[#C8A96A] will-change-transform"
+                  className="absolute inset-x-0 top-0 h-full w-full origin-top bg-champagne will-change-transform"
                 />
               </div>
 
-              <span className="text-[10px] font-sans tracking-[0.2em] text-[#9A9288] [writing-mode:vertical-rl] rotate-180">
+              <span className="text-[10px] font-sans tracking-[0.2em] text-muted [writing-mode:vertical-rl] rotate-180">
                 SIGNATURE STUDY
               </span>
             </div>
 
             {/* Active Story Copy */}
-            <div className="flex-1 flex flex-col justify-between py-4 max-w-[520px]">
+            <div className="flex-1 flex flex-col justify-between py-4 max-w-130">
               <div>
-                <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]">
+                <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-champagne">
                   02 / PINNED SHOWCASE — {activeStory.subtitle}
                 </p>
 
-                <h2 className="mt-4 font-serif font-normal text-[clamp(2.6rem,4.5vw,4.2rem)] leading-[1.0] tracking-[-0.015em] text-[#F3EFE6]">
+                <h2 className="mt-4 font-serif font-normal text-[clamp(2.6rem,4.5vw,4.2rem)] leading-none tracking-[-0.015em] text-ivory">
                   {activeStory.name}
                 </h2>
 
-                <p className="mt-2 text-[11px] font-sans uppercase tracking-[0.2em] text-[#9A9288]">
+                <p className="mt-2 text-[11px] font-sans uppercase tracking-[0.2em] text-muted">
                   {activeStory.family} · {activeStory.volume}
                 </p>
 
-                <p className="mt-6 text-[15px] font-light leading-relaxed text-[#F3EFE6]/82 min-h-[78px]">
+                <p className="mt-6 text-[15px] font-light leading-relaxed text-ivory/82 min-h-19.5">
                   {activeStory.story}
                 </p>
               </div>
 
               {/* Olfactory Pyramid Hairline Ledger */}
-              <div className="my-8 border-t border-[#F3EFE6]/12">
-                <div className="grid grid-cols-12 border-b border-[#F3EFE6]/12 py-3.5 items-baseline">
-                  <span className="col-span-3 text-[10px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]">
+              <div className="my-8 border-t border-ivory/12">
+                <div className="grid grid-cols-12 border-b border-ivory/12 py-3.5 items-baseline">
+                  <span className="col-span-3 text-[10px] font-sans uppercase tracking-[0.22em] text-champagne">
                     TOP
                   </span>
-                  <span className="col-span-9 text-xs sm:text-[13px] font-light text-[#F3EFE6]/90">
+                  <span className="col-span-9 text-xs sm:text-[13px] font-light text-ivory/90">
                     {activeStory.notes.top}
                   </span>
                 </div>
-                <div className="grid grid-cols-12 border-b border-[#F3EFE6]/12 py-3.5 items-baseline">
-                  <span className="col-span-3 text-[10px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]">
+                <div className="grid grid-cols-12 border-b border-ivory/12 py-3.5 items-baseline">
+                  <span className="col-span-3 text-[10px] font-sans uppercase tracking-[0.22em] text-champagne">
                     HEART
                   </span>
-                  <span className="col-span-9 text-xs sm:text-[13px] font-light text-[#F3EFE6]/90">
+                  <span className="col-span-9 text-xs sm:text-[13px] font-light text-ivory/90">
                     {activeStory.notes.heart}
                   </span>
                 </div>
-                <div className="grid grid-cols-12 border-b border-[#F3EFE6]/12 py-3.5 items-baseline">
-                  <span className="col-span-3 text-[10px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]">
+                <div className="grid grid-cols-12 border-b border-ivory/12 py-3.5 items-baseline">
+                  <span className="col-span-3 text-[10px] font-sans uppercase tracking-[0.22em] text-champagne">
                     BASE
                   </span>
-                  <span className="col-span-9 text-xs sm:text-[13px] font-light text-[#F3EFE6]/90">
+                  <span className="col-span-9 text-xs sm:text-[13px] font-light text-ivory/90">
                     {activeStory.notes.base}
                   </span>
                 </div>
@@ -263,10 +263,10 @@ export function SignatureStory() {
               {/* Action Row */}
               <div className="flex items-center justify-between gap-6">
                 <div>
-                  <span className="block text-[10px] font-sans uppercase tracking-[0.2em] text-[#9A9288]">
+                  <span className="block text-[10px] font-sans uppercase tracking-[0.2em] text-muted">
                     EXTRAIT EDITION
                   </span>
-                  <span className="font-serif text-2xl text-[#F3EFE6] tabular-nums">
+                  <span className="font-serif text-2xl text-ivory tabular-nums">
                     ₹{activeStory.price}
                   </span>
                 </div>
@@ -274,14 +274,14 @@ export function SignatureStory() {
                 <div className="flex items-center gap-5">
                   <Link
                     href={`/product/${activeStory.id}`}
-                    className="border-b border-[#F3EFE6]/45 pb-1 text-[11px] font-sans uppercase tracking-[0.2em] text-[#F3EFE6] hover:border-[#C8A96A] hover:text-[#C8A96A] transition-colors duration-300"
+                    className="border-b border-ivory/45 pb-1 text-[11px] font-sans uppercase tracking-[0.2em] text-ivory hover:border-champagne hover:text-champagne transition-colors duration-300"
                   >
                     VIEW EDITION
                   </Link>
                   <button
                     type="button"
                     onClick={() => handleAdd(activeStory.id)}
-                    className="rounded-none bg-[#F3EFE6] px-7 py-4 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-[#0D0B09] hover:bg-[#C8A96A] transition-colors duration-300 cursor-pointer"
+                    className="rounded-none bg-ivory px-7 py-4 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-obsidian hover:bg-champagne transition-colors duration-300 cursor-pointer"
                   >
                     {addedId === activeStory.id
                       ? "ADDED TO BAG ✓"
@@ -295,20 +295,20 @@ export function SignatureStory() {
       </div>
 
       {/* MOBILE: Clean Vertical Editorial Stack (< 768px) */}
-      <div className="md:hidden divide-y divide-[#F3EFE6]/12 border-b border-[#F3EFE6]/12">
+      <div className="md:hidden divide-y divide-ivory/12 border-b border-ivory/12">
         <div className="px-6 py-12">
-          <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]">
+          <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-champagne">
             02 / PINNED SHOWCASE
           </p>
-          <h2 className="mt-3 font-serif font-normal text-4xl leading-tight text-[#F3EFE6]">
+          <h2 className="mt-3 font-serif font-normal text-4xl leading-tight text-ivory">
             Signature{" "}
-            <span className="italic text-[#C8A96A]">Triptych</span>
+            <span className="italic text-champagne">Triptych</span>
           </h2>
         </div>
 
         {SIGNATURE_STORIES.map((story) => (
-          <article key={story.id} className="bg-[#0D0B09]">
-            <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#F3EFE6]/12 bg-[#161310]">
+          <article key={story.id} className="bg-obsidian">
+            <div className="relative aspect-4/3 w-full overflow-hidden border-b border-ivory/12 bg-surface">
               <Image
                 src={story.featuredImage}
                 alt={story.name}
@@ -319,61 +319,61 @@ export function SignatureStory() {
             </div>
 
             <div className="px-6 py-9">
-              <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]">
+              <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-champagne">
                 {story.index} · {story.subtitle}
               </p>
-              <h3 className="mt-2 font-serif text-3xl font-normal text-[#F3EFE6]">
+              <h3 className="mt-2 font-serif text-3xl font-normal text-ivory">
                 {story.name}
               </h3>
-              <p className="mt-1 text-[11px] font-sans uppercase tracking-[0.18em] text-[#9A9288]">
+              <p className="mt-1 text-[11px] font-sans uppercase tracking-[0.18em] text-muted">
                 {story.family} · {story.volume}
               </p>
-              <p className="mt-4 text-sm font-light leading-relaxed text-[#F3EFE6]/80">
+              <p className="mt-4 text-sm font-light leading-relaxed text-ivory/80">
                 {story.story}
               </p>
 
-              <div className="mt-6 border-t border-[#F3EFE6]/12 text-xs">
-                <div className="flex justify-between gap-4 border-b border-[#F3EFE6]/12 py-3">
-                  <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#C8A96A] shrink-0">
+              <div className="mt-6 border-t border-ivory/12 text-xs">
+                <div className="flex justify-between gap-4 border-b border-ivory/12 py-3">
+                  <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-champagne shrink-0">
                     TOP
                   </span>
-                  <span className="text-right text-[#F3EFE6]/85">
+                  <span className="text-right text-ivory/85">
                     {story.notes.top}
                   </span>
                 </div>
-                <div className="flex justify-between gap-4 border-b border-[#F3EFE6]/12 py-3">
-                  <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#C8A96A] shrink-0">
+                <div className="flex justify-between gap-4 border-b border-ivory/12 py-3">
+                  <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-champagne shrink-0">
                     HEART
                   </span>
-                  <span className="text-right text-[#F3EFE6]/85">
+                  <span className="text-right text-ivory/85">
                     {story.notes.heart}
                   </span>
                 </div>
-                <div className="flex justify-between gap-4 border-b border-[#F3EFE6]/12 py-3">
-                  <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#C8A96A] shrink-0">
+                <div className="flex justify-between gap-4 border-b border-ivory/12 py-3">
+                  <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-champagne shrink-0">
                     BASE
                   </span>
-                  <span className="text-right text-[#F3EFE6]/85">
+                  <span className="text-right text-ivory/85">
                     {story.notes.base}
                   </span>
                 </div>
               </div>
 
               <div className="mt-7 flex items-center justify-between gap-4">
-                <span className="font-serif text-2xl text-[#F3EFE6] tabular-nums">
+                <span className="font-serif text-2xl text-ivory tabular-nums">
                   ₹{story.price}
                 </span>
                 <div className="flex items-center gap-4">
                   <Link
                     href={`/product/${story.id}`}
-                    className="border-b border-[#F3EFE6]/45 pb-1 text-[10px] font-sans uppercase tracking-[0.2em] text-[#F3EFE6]"
+                    className="border-b border-ivory/45 pb-1 text-[10px] font-sans uppercase tracking-[0.2em] text-ivory"
                   >
                     DETAILS
                   </Link>
                   <button
                     type="button"
                     onClick={() => handleAdd(story.id)}
-                    className="rounded-none bg-[#F3EFE6] px-6 py-3.5 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-[#0D0B09] cursor-pointer"
+                    className="rounded-none bg-ivory px-6 py-3.5 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-obsidian cursor-pointer"
                   >
                     {addedId === story.id ? "ADDED ✓" : "ADD TO BAG"}
                   </button>

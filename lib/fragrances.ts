@@ -361,6 +361,74 @@ export const FRAGRANCES: FragranceItem[] = [
     story:
       "Electric spice colliding with velvet amber and dark suede — nocturnal radiance built for late-hour presence.",
   },
+  {
+    id: "bliss-flora-reserve",
+    index: "09",
+    name: "Bliss Flora Reserve",
+    family: "Floral Attar",
+    price: 699,
+    volume: "30 ML",
+    chapter: "for-her",
+    image: "/review/bliss_flora.webp",
+    notes: {
+      top: "Red Poppy, Blood Mandarin, Saffron Mist",
+      heart: "Damask Rose, Crimson Peony, Velvet Iris",
+      base: "Mysore Sandalwood, Labdanum, White Musk",
+    },
+    story:
+      "A concentrated floral attar distilled in copper vessels with crimson poppy petals and aged Mysore sandalwood.",
+  },
+  {
+    id: "assam-reserve-oud",
+    index: "10",
+    name: "Assam Reserve Oud",
+    family: "Pure Wood Attar",
+    price: 1199,
+    volume: "30 ML",
+    chapter: "for-him",
+    image: "/featured_products/oud_malaki_mobile.webp",
+    notes: {
+      top: "Aged Saffron, Black Cardamom, Clove Bud",
+      heart: "Wild Assam Agarwood, Smoked Leather, Myrrh",
+      base: "Labdanum Resin, Dark Patchouli, Ambergris",
+    },
+    story:
+      "Numbered single-harvest agarwood attar aged in stoneware before small-batch bottling.",
+  },
+  {
+    id: "dream-flower",
+    index: "11",
+    name: "Dream Flower",
+    family: "Room Fragrance",
+    price: 299,
+    volume: "236 ML",
+    chapter: "home",
+    image: "/collection/room_fragrance.webp",
+    notes: {
+      top: "Midnight Blossom, Dewy Bergamot, Neroli",
+      heart: "Garden Jasmine, Ylang Petal, Soft Orris",
+      base: "Warm Sandalwood, Cedar Mist, Clean Musk",
+    },
+    story:
+      "An atmospheric room mist composed to drape interiors in sunlit botanical warmth from morning to dusk.",
+  },
+  {
+    id: "lavender-luxe",
+    index: "12",
+    name: "Lavender Luxe",
+    family: "Room Fragrance",
+    price: 349,
+    volume: "236 ML",
+    chapter: "home",
+    image: "/review/fragrances.webp",
+    notes: {
+      top: "High-Altitude Lavender, Eucalyptus, Bergamot",
+      heart: "White Peony, Clary Sage, Chamomile",
+      base: "Atlas Cedarwood, Dry Vetiver, Linen Musk",
+    },
+    story:
+      "Calm botanical linen and room fragrance blending wild mountain lavender with crisp white cedar.",
+  },
 ];
 
 export const SIGNATURE_STORIES: SignatureShowcaseItem[] = [
@@ -913,8 +981,420 @@ export const PRODUCT_DETAILS: Record<string, ProductDetailData> = {
       },
     ],
   },
+  "bliss-flora-reserve": {
+    slug: "bliss-flora-reserve",
+    index: "09",
+    name: "Bliss Flora Reserve",
+    family: "FLORAL ATTAR",
+    accord: "CRIMSON POPPY & ROSE",
+    occasion: "EVENING",
+    rating: "4.9",
+    reviewCount: 82,
+    sizes: [
+      { label: "30 ML", price: 699, compareAtPrice: 799 },
+      { label: "50 ML", price: 899, compareAtPrice: 999 },
+    ],
+    gallery: [
+      "/review/bliss_flora.webp",
+      "/collection/womens_collection.webp",
+      "/featured_products/pink-chiffon-featured.webp",
+    ],
+    aboutImage: "/review/bliss_flora.webp",
+    paragraphs: [
+      "Bliss Flora Reserve celebrates traditional Indian hydro-distillation — crimson poppy petals and dawn Damask rose captured directly into sandalwood oil.",
+      "Dense yet translucent, its velvet iris heart reveals warm saffron spice without alcohol volatility.",
+      "Designed to pulse warmly at wrist and collarbone for well over twelve hours.",
+    ],
+    notes: {
+      top: "Red Poppy · Blood Mandarin · Saffron Mist",
+      heart: "Damask Rose · Crimson Peony · Velvet Iris",
+      base: "Mysore Sandalwood · Labdanum · White Musk",
+    },
+    impressions: [
+      {
+        rating: "5.0 / 5.0",
+        quote:
+          "Deep, velvety floral richness — feels like liquid silk alongside Pink Chiffon.",
+        author: "Aisha Khan",
+        location: "MUMBAI, INDIA",
+      },
+      {
+        rating: "4.9 / 5.0",
+        quote:
+          "Traditional Kannauj depth without heavy sweetness. Truly remarkable craft.",
+        author: "Nandini Bose",
+        location: "KOLKATA, INDIA",
+      },
+      {
+        rating: "4.8 / 5.0",
+        quote:
+          "A single drop lasts through an entire evening ceremony.",
+        author: "Rohan Mehta",
+        location: "BENGALURU, INDIA",
+      },
+    ],
+  },
+  "assam-reserve-oud": {
+    slug: "assam-reserve-oud",
+    index: "10",
+    name: "Assam Reserve Oud",
+    family: "PURE WOOD ATTAR",
+    accord: "SINGLE-HARVEST OUD",
+    occasion: "COLLECTOR",
+    rating: "5.0",
+    reviewCount: 64,
+    sizes: [
+      { label: "30 ML", price: 1199, compareAtPrice: 1399 },
+      { label: "50 ML", price: 1499, compareAtPrice: 1699 },
+    ],
+    gallery: [
+      "/featured_products/oud_malaki_mobile.webp",
+      "/featured_products/featured_oud_malaki.webp",
+      "/review/oud_malaki.webp",
+    ],
+    aboutImage: "/featured_products/featured_oud_malaki.webp",
+    paragraphs: [
+      "Assam Reserve Oud is released in numbered micro-batches, honoring unblended wild agarwood heartwood cured over cedar embers.",
+      "Warm saffron threads and black cardamom open into smoked leather and sacred myrrh resin.",
+      "A collector's edition bottled exclusively for cold evenings and formal occasions.",
+    ],
+    notes: {
+      top: "Aged Saffron · Black Cardamom · Clove Bud",
+      heart: "Wild Assam Agarwood · Smoked Leather · Myrrh",
+      base: "Labdanum Resin · Dark Patchouli · Ambergris",
+    },
+    impressions: [
+      {
+        rating: "5.0 / 5.0",
+        quote:
+          "Monumental wood character. Makes Whisky Smoke and Oud Malaki feel like sibling chapters of one grand story.",
+        author: "Rohan Mehta",
+        location: "BENGALURU, INDIA",
+      },
+      {
+        rating: "5.0 / 5.0",
+        quote:
+          "Pure resinous poise from the first breath to twenty-four hours later on wool.",
+        author: "Zayd Qureshi",
+        location: "HYDERABAD, INDIA",
+      },
+      {
+        rating: "4.9 / 5.0",
+        quote:
+          "Worth waiting for every small-batch seasonal release.",
+        author: "Aisha Khan",
+        location: "MUMBAI, INDIA",
+      },
+    ],
+  },
+  "dream-flower": {
+    slug: "dream-flower",
+    index: "11",
+    name: "Dream Flower",
+    family: "ROOM FRAGRANCE",
+    accord: "BOTANICAL MIST",
+    occasion: "LIVING SPACE",
+    rating: "4.8",
+    reviewCount: 91,
+    sizes: [
+      { label: "30 ML", price: 249, compareAtPrice: 299 },
+      { label: "50 ML", price: 299, compareAtPrice: 399 },
+    ],
+    gallery: [
+      "/collection/room_fragrance.webp",
+      "/collection/room_mobile.webp",
+      "/brandValue.webp",
+    ],
+    aboutImage: "/collection/room_mobile.webp",
+    paragraphs: [
+      "Dream Flower transforms quiet architectural spaces with dewy bergamot, midnight blossom, and creamy Indian sandalwood.",
+      "Formulated without harsh propellants, a fine mist settles gently across linen curtains and upholstery.",
+      "Leaves rooms serene, warm, and subtly perfumed from morning coffee through dusk.",
+    ],
+    notes: {
+      top: "Midnight Blossom · Dewy Bergamot · Neroli",
+      heart: "Garden Jasmine · Ylang Petal · Soft Orris",
+      base: "Warm Sandalwood · Cedar Mist · Clean Musk",
+    },
+    impressions: [
+      {
+        rating: "4.9 / 5.0",
+        quote:
+          "Turns our living space into a calm sunlit sanctuary without ever feeling synthetic.",
+        author: "Aisha Khan",
+        location: "MUMBAI, INDIA",
+      },
+      {
+        rating: "4.8 / 5.0",
+        quote:
+          "Soft sandalwood lingers beautifully on linen curtains for days.",
+        author: "Kavya Menon",
+        location: "BENGALURU, INDIA",
+      },
+      {
+        rating: "4.8 / 5.0",
+        quote:
+          "Paired with White Oud for evening hosting — effortlessly atmospheric.",
+        author: "Rohan Mehta",
+        location: "BENGALURU, INDIA",
+      },
+    ],
+  },
+  "lavender-luxe": {
+    slug: "lavender-luxe",
+    index: "12",
+    name: "Lavender Luxe",
+    family: "ROOM FRAGRANCE",
+    accord: "HERBAL CEDAR",
+    occasion: "SANCTUARY",
+    rating: "4.9",
+    reviewCount: 103,
+    sizes: [
+      { label: "30 ML", price: 299, compareAtPrice: 349 },
+      { label: "50 ML", price: 349, compareAtPrice: 449 },
+    ],
+    gallery: [
+      "/review/fragrances.webp",
+      "/collection/room_fragrance.webp",
+      "/brandValue.webp",
+    ],
+    aboutImage: "/review/fragrances.webp",
+    paragraphs: [
+      "Lavender Luxe distills crisp high-altitude lavender and cool eucalyptus leaf over white peony and dry atlas cedarwood.",
+      "Crafted as an evening ritual mist for bedrooms, studies, and freshly pressed linens.",
+      "Calming, dry, and restorative without artificial sweetness.",
+    ],
+    notes: {
+      top: "High-Altitude Lavender · Eucalyptus · Bergamot",
+      heart: "White Peony · Clary Sage · Chamomile",
+      base: "Atlas Cedarwood · Dry Vetiver · Linen Musk",
+    },
+    impressions: [
+      {
+        rating: "5.0 / 5.0",
+        quote:
+          "Dry mountain lavender anchored by clean cedar — our nightly bedroom ritual.",
+        author: "Aisha Khan",
+        location: "MUMBAI, INDIA",
+      },
+      {
+        rating: "4.9 / 5.0",
+        quote:
+          "Crisp eucalyptus lift makes any study space feel freshly aired after rain.",
+        author: "Rohan Mehta",
+        location: "BENGALURU, INDIA",
+      },
+      {
+        rating: "4.9 / 5.0",
+        quote:
+          "Minimalist glass spray that sits quietly on our limestone console.",
+        author: "Sana Ali",
+        location: "NEW DELHI, INDIA",
+      },
+    ],
+  },
 };
 
 export function getProductDetail(slug: string): ProductDetailData | null {
   return PRODUCT_DETAILS[slug] ?? null;
 }
+
+export type ArchiveCategory =
+  | "ALL"
+  | "PERFUMES"
+  | "ATTARS"
+  | "ROOM FRAGRANCES";
+export type ArchiveGender = "Men" | "Women" | "Unisex";
+export type ArchiveOlfactoryNote =
+  | "Floral"
+  | "Woody"
+  | "Oriental"
+  | "Fresh"
+  | "Smoky";
+export type ArchiveAvailability = "In Stock" | "Out of Stock";
+
+export interface ShopArchiveProduct {
+  id: string;
+  index: string;
+  name: string;
+  category: Exclude<ArchiveCategory, "ALL">;
+  gender: ArchiveGender;
+  olfactoryNotes: ArchiveOlfactoryNote[];
+  notesLine: string;
+  price: number;
+  compareAtPrice: number;
+  inStock: boolean;
+  featuredRank: number;
+  image: string;
+}
+
+export const SHOP_ARCHIVE_PRODUCTS: ShopArchiveProduct[] = [
+  {
+    id: "pink-chiffon",
+    index: "01",
+    name: "Pink Chiffon",
+    category: "PERFUMES",
+    gender: "Women",
+    olfactoryNotes: ["Floral", "Fresh"],
+    notesLine: "PINK PEONY · BERGAMOT · RED BERRIES",
+    price: 399,
+    compareAtPrice: 499,
+    inStock: true,
+    featuredRank: 1,
+    image: "/best-sellers/pink_cheffron.webp",
+  },
+  {
+    id: "oud-malaki",
+    index: "02",
+    name: "Oud Malaki",
+    category: "PERFUMES",
+    gender: "Men",
+    olfactoryNotes: ["Woody", "Oriental"],
+    notesLine: "AGED OUD · SMOKED ROSE · AMBER",
+    price: 449,
+    compareAtPrice: 499,
+    inStock: true,
+    featuredRank: 2,
+    image: "/best-sellers/oud_malaki.webp",
+  },
+  {
+    id: "white-oud",
+    index: "03",
+    name: "White Oud",
+    category: "PERFUMES",
+    gender: "Unisex",
+    olfactoryNotes: ["Woody", "Oriental"],
+    notesLine: "WHITE OUD · CASHMERE MUSK · CEDAR",
+    price: 449,
+    compareAtPrice: 499,
+    inStock: true,
+    featuredRank: 3,
+    image: "/best-sellers/white_oud.webp",
+  },
+  {
+    id: "whisky-smoke",
+    index: "04",
+    name: "Whisky Smoke",
+    category: "PERFUMES",
+    gender: "Men",
+    olfactoryNotes: ["Smoky", "Woody"],
+    notesLine: "BOURBON ACCORD · TOBACCO · VANILLA",
+    price: 449,
+    compareAtPrice: 499,
+    inStock: true,
+    featuredRank: 4,
+    image: "/best-sellers/whisky_smoke.webp",
+  },
+  {
+    id: "vip-men",
+    index: "05",
+    name: "VIP Men",
+    category: "PERFUMES",
+    gender: "Men",
+    olfactoryNotes: ["Smoky", "Fresh"],
+    notesLine: "CAVIAR PEPPER · KINGWOOD · AMBER",
+    price: 399,
+    compareAtPrice: 499,
+    inStock: true,
+    featuredRank: 5,
+    image: "/best-sellers/vip_men.webp",
+  },
+  {
+    id: "tam-dao",
+    index: "06",
+    name: "Tam Dao",
+    category: "PERFUMES",
+    gender: "Unisex",
+    olfactoryNotes: ["Woody"],
+    notesLine: "MYSORE SANDALWOOD · CYPRESS · CEDAR",
+    price: 449,
+    compareAtPrice: 499,
+    inStock: true,
+    featuredRank: 6,
+    image: "/best-sellers/tamdao.webp",
+  },
+  {
+    id: "bleu-de-chanel",
+    index: "07",
+    name: "Bleu de Chanel",
+    category: "PERFUMES",
+    gender: "Men",
+    olfactoryNotes: ["Fresh", "Woody"],
+    notesLine: "CALABRIAN LEMON · INCENSE · VETIVER",
+    price: 449,
+    compareAtPrice: 499,
+    inStock: true,
+    featuredRank: 7,
+    image: "/best-sellers/Bleu_de_chanel.webp",
+  },
+  {
+    id: "gucci-flora",
+    index: "08",
+    name: "Gucci Flora",
+    category: "PERFUMES",
+    gender: "Women",
+    olfactoryNotes: ["Floral", "Fresh"],
+    notesLine: "DEWY PEONY · OSMANTHUS · PATCHOULI",
+    price: 399,
+    compareAtPrice: 499,
+    inStock: true,
+    featuredRank: 8,
+    image: "/best-sellers/gucci_flora.webp",
+  },
+  {
+    id: "bliss-flora-reserve",
+    index: "09",
+    name: "Bliss Flora Reserve",
+    category: "ATTARS",
+    gender: "Women",
+    olfactoryNotes: ["Floral", "Oriental"],
+    notesLine: "RED POPPY · DAMASK ROSE · SANDALWOOD",
+    price: 699,
+    compareAtPrice: 799,
+    inStock: true,
+    featuredRank: 9,
+    image: "/review/bliss_flora.webp",
+  },
+  {
+    id: "assam-reserve-oud",
+    index: "10",
+    name: "Assam Reserve Oud",
+    category: "ATTARS",
+    gender: "Men",
+    olfactoryNotes: ["Woody", "Oriental", "Smoky"],
+    notesLine: "WILD ASSAM OUD · SAFFRON · LABDANUM",
+    price: 1199,
+    compareAtPrice: 1399,
+    inStock: false,
+    featuredRank: 10,
+    image: "/featured_products/oud_malaki_mobile.webp",
+  },
+  {
+    id: "dream-flower",
+    index: "11",
+    name: "Dream Flower",
+    category: "ROOM FRAGRANCES",
+    gender: "Unisex",
+    olfactoryNotes: ["Floral", "Fresh"],
+    notesLine: "MIDNIGHT BLOSSOM · SANDALWOOD · CITRUS",
+    price: 299,
+    compareAtPrice: 399,
+    inStock: true,
+    featuredRank: 11,
+    image: "/collection/room_fragrance.webp",
+  },
+  {
+    id: "lavender-luxe",
+    index: "12",
+    name: "Lavender Luxe",
+    category: "ROOM FRAGRANCES",
+    gender: "Unisex",
+    olfactoryNotes: ["Fresh", "Floral"],
+    notesLine: "CALMING LAVENDER · PEONY · WHITE CEDAR",
+    price: 349,
+    compareAtPrice: 449,
+    inStock: true,
+    featuredRank: 12,
+    image: "/review/fragrances.webp",
+  },
+];

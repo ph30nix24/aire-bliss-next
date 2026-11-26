@@ -154,26 +154,26 @@ export function ProductDetailClient({
       content: (
         <div className="space-y-3 text-xs leading-relaxed">
           <div className="grid grid-cols-12 gap-3">
-            <span className="col-span-3 text-[10px] font-sans uppercase tracking-[0.2em] text-[#C8A96A]">
+            <span className="col-span-3 text-[10px] font-sans uppercase tracking-[0.2em] text-champagne">
               TOP
             </span>
-            <span className="col-span-9 text-[#F3EFE6]/85">
+            <span className="col-span-9 text-ivory/85">
               {product.notes.top}
             </span>
           </div>
           <div className="grid grid-cols-12 gap-3">
-            <span className="col-span-3 text-[10px] font-sans uppercase tracking-[0.2em] text-[#C8A96A]">
+            <span className="col-span-3 text-[10px] font-sans uppercase tracking-[0.2em] text-champagne">
               HEART
             </span>
-            <span className="col-span-9 text-[#F3EFE6]/85">
+            <span className="col-span-9 text-ivory/85">
               {product.notes.heart}
             </span>
           </div>
           <div className="grid grid-cols-12 gap-3">
-            <span className="col-span-3 text-[10px] font-sans uppercase tracking-[0.2em] text-[#C8A96A]">
+            <span className="col-span-3 text-[10px] font-sans uppercase tracking-[0.2em] text-champagne">
               BASE
             </span>
-            <span className="col-span-9 text-[#F3EFE6]/85">
+            <span className="col-span-9 text-ivory/85">
               {product.notes.base}
             </span>
           </div>
@@ -183,7 +183,7 @@ export function ProductDetailClient({
     {
       title: "02 · SHIPPING & DELIVERY",
       content: (
-        <p className="text-xs sm:text-[13px] font-light leading-relaxed text-[#F3EFE6]/75">
+        <p className="text-xs sm:text-[13px] font-light leading-relaxed text-ivory/75">
           Complimentary insured shipping across India on orders over ₹999.
           Each flacon is hand-packed and dispatched within 24 hours from our
           atelier in protective obsidian sleeves.
@@ -193,7 +193,7 @@ export function ProductDetailClient({
     {
       title: "03 · LONGEVITY & CRAFT",
       content: (
-        <p className="text-xs sm:text-[13px] font-light leading-relaxed text-[#F3EFE6]/75">
+        <p className="text-xs sm:text-[13px] font-light leading-relaxed text-ivory/75">
           Compounded at 25% Extrait de Parfum oil concentration and cold-macerated
           for 42 days in small Indian batches for 12+ hour skin longevity.
           Backed by 100% secure encrypted checkout.
@@ -203,13 +203,13 @@ export function ProductDetailClient({
   ];
 
   return (
-    <div ref={rootRef} className="bg-[#0D0B09] text-[#F3EFE6]">
+    <div ref={rootRef} className="bg-obsidian text-ivory">
       {/* 1. STICKY EDITORIAL PRODUCT HERO (55 / 45 SPLIT) */}
       <section
         aria-label={`${product.name} showcase`}
-        className="w-full border-b border-[#F3EFE6]/12 pt-28 pb-20 lg:pt-32 lg:pb-28 px-6 sm:px-10 lg:px-14"
+        className="w-full border-b border-ivory/12 pt-28 pb-20 lg:pt-32 lg:pb-28 px-6 sm:px-10 lg:px-14"
       >
-        <div className="mx-auto max-w-[1440px] flex flex-col lg:flex-row items-start gap-12 lg:gap-16">
+        <div className="mx-auto max-w-360 flex flex-col lg:flex-row items-start gap-12 lg:gap-16">
           {/* LEFT COLUMN (55%): Vertical Editorial Gallery (Desktop) / Swipe Carousel (Mobile) */}
           <div className="w-full lg:w-[55%]">
             {/* Desktop Vertical Stack */}
@@ -217,7 +217,7 @@ export function ProductDetailClient({
               {product.gallery.map((src, idx) => (
                 <div
                   key={`${product.slug}-gal-${idx}`}
-                  className="relative aspect-[4/5] w-full overflow-hidden rounded-none bg-[#161310]"
+                  className="relative aspect-4/5 w-full overflow-hidden rounded-none bg-surface"
                 >
                   <Image
                     src={src}
@@ -230,9 +230,9 @@ export function ProductDetailClient({
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D0B09]/35 via-transparent to-transparent"
+                    className="pointer-events-none absolute inset-0 bg-linear-to-t from-obsidian/35 via-transparent to-transparent"
                   />
-                  <span className="pointer-events-none absolute top-4 left-4 text-[10px] font-sans uppercase tracking-[0.22em] text-[#F3EFE6]/75 tabular-nums">
+                  <span className="pointer-events-none absolute top-4 left-4 text-[10px] font-sans uppercase tracking-[0.22em] text-ivory/75 tabular-nums">
                     0{idx + 1}
                   </span>
                 </div>
@@ -249,7 +249,7 @@ export function ProductDetailClient({
                 {product.gallery.map((src, idx) => (
                   <div
                     key={`${product.slug}-mob-${idx}`}
-                    className="relative aspect-[4/5] w-[88vw] shrink-0 snap-center overflow-hidden rounded-none bg-[#161310]"
+                    className="relative aspect-4/5 w-[88vw] shrink-0 snap-center overflow-hidden rounded-none bg-surface"
                   >
                     <Image
                       src={src}
@@ -263,11 +263,11 @@ export function ProductDetailClient({
                 ))}
               </div>
 
-              <div className="mt-4 flex items-center justify-between text-[10px] font-sans uppercase tracking-[0.22em] text-[#9A9288]">
+              <div className="mt-4 flex items-center justify-between text-[10px] font-sans uppercase tracking-[0.22em] text-muted">
                 <span className="tabular-nums">
                   0{mobileSlide + 1} / 0{product.gallery.length}
                 </span>
-                <div className="flex items-center gap-3 text-sm text-[#F3EFE6]">
+                <div className="flex items-center gap-3 text-sm text-ivory">
                   <button
                     type="button"
                     onClick={() => scrollMobileGalleryTo(mobileSlide - 1)}
@@ -294,53 +294,53 @@ export function ProductDetailClient({
             {/* Breadcrumb Kicker */}
             <nav
               aria-label="Breadcrumb"
-              className="text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.22em] text-[#9A9288] flex flex-wrap items-center gap-2"
+              className="text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.22em] text-muted flex flex-wrap items-center gap-2"
             >
-              <Link href="/" className="hover:text-[#F3EFE6] transition-colors">
+              <Link href="/" className="hover:text-ivory transition-colors">
                 HOME
               </Link>
               <span aria-hidden="true">/</span>
               <Link
-                href="/#shop"
-                className="hover:text-[#F3EFE6] transition-colors"
+                href="/shop"
+                className="hover:text-ivory transition-colors"
               >
                 SHOP
               </Link>
               <span aria-hidden="true">/</span>
-              <span className="text-[#C8A96A]">{product.family}</span>
+              <span className="text-champagne">{product.family}</span>
             </nav>
 
             {/* Title */}
-            <h1 className="mt-5 font-serif font-normal text-[clamp(2.6rem,4.5vw,4.2rem)] leading-[1.02] tracking-[-0.02em] text-[#F3EFE6]">
+            <h1 className="mt-5 font-serif font-normal text-[clamp(2.6rem,4.5vw,4.2rem)] leading-[1.02] tracking-[-0.02em] text-ivory">
               {firstWord}{" "}
               {remainingWords && (
-                <span className="italic text-[#C8A96A]">{remainingWords}</span>
+                <span className="italic text-champagne">{remainingWords}</span>
               )}
             </h1>
 
             {/* Tracked Metadata Line (No Stars) */}
-            <p className="mt-3 text-[11px] font-sans uppercase tracking-[0.2em] text-[#9A9288]">
+            <p className="mt-3 text-[11px] font-sans uppercase tracking-[0.2em] text-muted">
               BY AIRE BLISS · {product.rating} / 5.0 ({product.reviewCount} REVIEWS)
             </p>
 
             {/* Price Line */}
-            <div className="mt-7 flex flex-wrap items-baseline gap-4 border-b border-[#F3EFE6]/12 pb-7">
-              <span className="font-serif text-3xl sm:text-[34px] text-[#F3EFE6] tabular-nums">
+            <div className="mt-7 flex flex-wrap items-baseline gap-4 border-b border-ivory/12 pb-7">
+              <span className="font-serif text-3xl sm:text-[34px] text-ivory tabular-nums">
                 ₹{activeSize.price}
               </span>
-              <span className="font-serif text-lg text-[#9A9288] line-through tabular-nums">
+              <span className="font-serif text-lg text-muted line-through tabular-nums">
                 ₹{activeSize.compareAtPrice}
               </span>
-              <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#9A9288]">
+              <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-muted">
                 INCLUSIVE OF ALL TAXES
               </span>
             </div>
 
             {/* Size Selector */}
             <div className="mt-7">
-              <div className="flex items-center justify-between text-[10px] font-sans uppercase tracking-[0.22em] text-[#9A9288]">
+              <div className="flex items-center justify-between text-[10px] font-sans uppercase tracking-[0.22em] text-muted">
                 <span>SELECT VOLUME</span>
-                <span className="text-[#C8A96A]">25% EXTRAIT DE PARFUM</span>
+                <span className="text-champagne">25% EXTRAIT DE PARFUM</span>
               </div>
               <div className="mt-3 grid grid-cols-2 gap-3">
                 {product.sizes.map((sizeObj, idx) => {
@@ -352,8 +352,8 @@ export function ProductDetailClient({
                       onClick={() => setSelectedSizeIdx(idx)}
                       className={`rounded-none border py-3.5 px-4 text-[11px] font-sans uppercase tracking-[0.2em] transition-colors duration-300 cursor-pointer flex items-center justify-between ${
                         isActive
-                          ? "border-[#C8A96A] bg-[#161310] text-[#F3EFE6]"
-                          : "border-[#F3EFE6]/15 bg-transparent text-[#9A9288] hover:border-[#F3EFE6]/35 hover:text-[#F3EFE6]"
+                          ? "border-champagne bg-surface text-ivory"
+                          : "border-ivory/15 bg-transparent text-muted hover:border-ivory/35 hover:text-ivory"
                       }`}
                     >
                       <span>{sizeObj.label}</span>
@@ -368,23 +368,23 @@ export function ProductDetailClient({
 
             {/* Action Row: Quantity Stepper + Full-Width Ivory CTA + Wishlist */}
             <div className="mt-7 flex items-stretch gap-3">
-              <div className="flex items-center border border-[#F3EFE6]/20 rounded-none bg-transparent shrink-0">
+              <div className="flex items-center border border-ivory/20 rounded-none bg-transparent shrink-0">
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                   aria-label="Decrease quantity"
-                  className="px-3.5 h-full text-[#F3EFE6] hover:text-[#C8A96A] transition-colors cursor-pointer"
+                  className="px-3.5 h-full text-ivory hover:text-champagne transition-colors cursor-pointer"
                 >
                   <Minus className="h-3.5 w-3.5" strokeWidth={1.35} />
                 </button>
-                <span className="px-2.5 text-[11px] font-sans tabular-nums text-[#F3EFE6] min-w-[26px] text-center">
+                <span className="px-2.5 text-[11px] font-sans tabular-nums text-ivory min-w-6.5 text-center">
                   {quantity}
                 </span>
                 <button
                   type="button"
                   onClick={() => setQuantity((q) => Math.min(10, q + 1))}
                   aria-label="Increase quantity"
-                  className="px-3.5 h-full text-[#F3EFE6] hover:text-[#C8A96A] transition-colors cursor-pointer"
+                  className="px-3.5 h-full text-ivory hover:text-champagne transition-colors cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" strokeWidth={1.35} />
                 </button>
@@ -393,7 +393,7 @@ export function ProductDetailClient({
               <button
                 type="button"
                 onClick={handleAddCurrentProduct}
-                className="flex-1 rounded-none bg-[#F3EFE6] px-6 py-4 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-[#0D0B09] transition-colors duration-300 hover:bg-[#C8A96A] cursor-pointer"
+                className="flex-1 rounded-none bg-ivory px-6 py-4 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-obsidian transition-colors duration-300 hover:bg-champagne cursor-pointer"
               >
                 {addedFeedback
                   ? "ADDED TO BAG ✓"
@@ -408,7 +408,7 @@ export function ProductDetailClient({
                     ? `Remove ${product.name} from wishlist`
                     : `Save ${product.name} to wishlist`
                 }
-                className="rounded-none border border-[#F3EFE6]/20 px-4 flex items-center justify-center text-[#F3EFE6] hover:border-[#C8A96A] transition-colors cursor-pointer"
+                className="rounded-none border border-ivory/20 px-4 flex items-center justify-center text-ivory hover:border-champagne transition-colors cursor-pointer"
               >
                 <Heart
                   className="h-4 w-4"
@@ -423,13 +423,13 @@ export function ProductDetailClient({
             </div>
 
             {/* Minimal Hairline Accordions */}
-            <div className="mt-10 border-t border-[#F3EFE6]/12">
+            <div className="mt-10 border-t border-ivory/12">
               {accordions.map((item, idx) => {
                 const isOpen = openAccordion === idx;
                 return (
                   <div
                     key={item.title}
-                    className="border-b border-[#F3EFE6]/12"
+                    className="border-b border-ivory/12"
                   >
                     <button
                       type="button"
@@ -437,10 +437,10 @@ export function ProductDetailClient({
                       onClick={() =>
                         setOpenAccordion((curr) => (curr === idx ? null : idx))
                       }
-                      className="flex w-full items-center justify-between py-4 text-left text-[11px] font-sans uppercase tracking-[0.2em] text-[#F3EFE6] hover:text-[#C8A96A] transition-colors cursor-pointer"
+                      className="flex w-full items-center justify-between py-4 text-left text-[11px] font-sans uppercase tracking-[0.2em] text-ivory hover:text-champagne transition-colors cursor-pointer"
                     >
                       <span>{item.title}</span>
-                      <span className="text-sm font-light text-[#9A9288]">
+                      <span className="text-sm font-light text-muted">
                         {isOpen ? "−" : "+"}
                       </span>
                     </button>
@@ -456,34 +456,34 @@ export function ProductDetailClient({
       {/* 2. "ABOUT THIS FRAGRANCE" EDITORIAL SPREAD */}
       <section
         aria-label="About this fragrance"
-        className="w-full border-b border-[#F3EFE6]/12 py-24 sm:py-28 px-6 sm:px-10 lg:px-14"
+        className="w-full border-b border-ivory/12 py-24 sm:py-28 px-6 sm:px-10 lg:px-14"
       >
-        <div className="mx-auto max-w-[1440px] grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="mx-auto max-w-360 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left 50% (6 Cols) */}
           <div className="lg:col-span-6">
-            <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]">
+            <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-champagne">
               — THE COMPOSITION
             </p>
-            <h2 className="mt-4 font-serif font-normal text-[clamp(2.4rem,4.2vw,3.85rem)] leading-[1.04] tracking-[-0.015em] text-[#F3EFE6]">
+            <h2 className="mt-4 font-serif font-normal text-[clamp(2.4rem,4.2vw,3.85rem)] leading-[1.04] tracking-[-0.015em] text-ivory">
               About This{" "}
-              <span className="italic text-[#C8A96A]">Fragrance</span>
+              <span className="italic text-champagne">Fragrance</span>
             </h2>
 
-            <div className="mt-8 space-y-5 max-w-[540px] text-[15px] font-light leading-relaxed text-[#F3EFE6]/75">
+            <div className="mt-8 space-y-5 max-w-135 text-[15px] font-light leading-relaxed text-ivory/75">
               {product.paragraphs.map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
               ))}
             </div>
 
             {/* Clean Horizontal Hairline Metadata Strip */}
-            <div className="mt-10 pt-5 border-t border-[#F3EFE6]/12 text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.2em] text-[#9A9288] whitespace-pre-wrap">
+            <div className="mt-10 pt-5 border-t border-ivory/12 text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.2em] text-muted whitespace-pre-wrap">
               {`FAMILY: ${product.family}  ·  ACCORD: ${product.accord}  ·  OCCASION: ${product.occasion}`}
             </div>
           </div>
 
           {/* Right 50% (6 Cols): Atmospheric Photograph with Subtle GSAP Parallax */}
           <div className="lg:col-span-6">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-none bg-[#161310]">
+            <div className="relative aspect-4/5 w-full overflow-hidden rounded-none bg-surface">
               <div
                 ref={aboutParallaxRef}
                 className="relative h-full w-full will-change-transform"
@@ -498,7 +498,7 @@ export function ProductDetailClient({
               </div>
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D0B09]/45 via-transparent to-transparent"
+                className="pointer-events-none absolute inset-0 bg-linear-to-t from-obsidian/45 via-transparent to-transparent"
               />
             </div>
           </div>
@@ -508,38 +508,38 @@ export function ProductDetailClient({
       {/* 3. EDITORIAL CLIENT IMPRESSIONS (3-COLUMN VERTICAL HAIRLINE GRID) */}
       <section
         aria-label="Client Impressions"
-        className="w-full border-b border-[#F3EFE6]/12 py-24 sm:py-28 px-6 sm:px-10 lg:px-14"
+        className="w-full border-b border-ivory/12 py-24 sm:py-28 px-6 sm:px-10 lg:px-14"
       >
-        <div className="mx-auto max-w-[1440px]">
+        <div className="mx-auto max-w-360">
           <div className="pb-12 sm:pb-16">
-            <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]">
+            <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-champagne">
               — CLIENT IMPRESSIONS
             </p>
-            <h2 className="mt-4 font-serif font-normal text-[clamp(2.3rem,4.2vw,3.75rem)] leading-[1.04] tracking-[-0.015em] text-[#F3EFE6]">
+            <h2 className="mt-4 font-serif font-normal text-[clamp(2.3rem,4.2vw,3.75rem)] leading-[1.04] tracking-[-0.015em] text-ivory">
               Worn &amp;{" "}
-              <span className="italic text-[#C8A96A]">Remembered</span>
+              <span className="italic text-champagne">Remembered</span>
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#F3EFE6]/10 border-t border-[#F3EFE6]/10 pt-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-ivory/10 border-t border-ivory/10 pt-4">
             {product.impressions.map((imp, idx) => (
               <blockquote
                 key={`${imp.author}-${idx}`}
                 className="py-8 md:py-6 md:px-8 first:md:pl-0 last:md:pr-0 flex flex-col justify-between"
               >
-                <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]">
+                <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-champagne">
                   {imp.rating} · VERIFIED EDITION
                 </p>
 
-                <p className="my-7 font-serif italic text-[clamp(1.35rem,1.9vw,1.65rem)] leading-[1.35] text-[#F3EFE6]/90">
+                <p className="my-7 font-serif italic text-[clamp(1.35rem,1.9vw,1.65rem)] leading-[1.35] text-ivory/90">
                   “{imp.quote}”
                 </p>
 
                 <footer>
-                  <p className="text-[11px] font-sans uppercase tracking-[0.2em] text-[#F3EFE6]">
+                  <p className="text-[11px] font-sans uppercase tracking-[0.2em] text-ivory">
                     {imp.author.toUpperCase()}
                   </p>
-                  <p className="mt-1 text-[10px] font-sans uppercase tracking-[0.2em] text-[#9A9288]">
+                  <p className="mt-1 text-[10px] font-sans uppercase tracking-[0.2em] text-muted">
                     {imp.location}
                   </p>
                 </footer>
@@ -552,23 +552,23 @@ export function ProductDetailClient({
       {/* 4. "YOU MAY ALSO LIKE" (REUSES BEST SELLERS STYLE) */}
       <section
         aria-label="You May Also Like"
-        className="w-full py-24 sm:py-28 px-6 sm:px-10 lg:px-14 border-b border-[#F3EFE6]/12"
+        className="w-full py-24 sm:py-28 px-6 sm:px-10 lg:px-14 border-b border-ivory/12"
       >
-        <div className="mx-auto max-w-[1440px]">
+        <div className="mx-auto max-w-360">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 pb-12 sm:pb-14">
             <div>
-              <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]">
+              <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-champagne">
                 — CURATED PAIRINGS
               </p>
-              <h2 className="mt-4 font-serif font-normal text-[clamp(2.3rem,4.2vw,3.75rem)] leading-[1.04] tracking-[-0.015em] text-[#F3EFE6]">
+              <h2 className="mt-4 font-serif font-normal text-[clamp(2.3rem,4.2vw,3.75rem)] leading-[1.04] tracking-[-0.015em] text-ivory">
                 You May Also{" "}
-                <span className="italic text-[#C8A96A]">Like</span>
+                <span className="italic text-champagne">Like</span>
               </h2>
             </div>
 
             <Link
-              href="/#shop"
-              className="self-start sm:self-auto border-b border-[#F3EFE6]/45 pb-1 text-[11px] font-sans uppercase tracking-[0.2em] text-[#F3EFE6] hover:border-[#C8A96A] hover:text-[#C8A96A] transition-colors"
+              href="/shop"
+              className="self-start sm:self-auto border-b border-ivory/45 pb-1 text-[11px] font-sans uppercase tracking-[0.2em] text-ivory hover:border-champagne hover:text-champagne transition-colors"
             >
               SHOP ALL →
             </Link>

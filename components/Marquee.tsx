@@ -24,10 +24,10 @@ function TickerGroup({ ariaHidden = false }: { ariaHidden?: boolean }) {
           {TICKER_PHRASES.map((phrase, idx) => (
             <span
               key={`${repIdx}-${idx}`}
-              className="flex items-center whitespace-nowrap text-[11px] font-sans uppercase tracking-[0.22em] text-[#F3EFE6]/85"
+              className="flex items-center whitespace-nowrap text-[11px] font-sans uppercase tracking-[0.22em] text-ivory/85"
             >
               <span className="px-6 sm:px-8">{phrase}</span>
-              <span className="text-[#C8A96A]" aria-hidden="true">
+              <span className="text-champagne" aria-hidden="true">
                 ·
               </span>
             </span>
@@ -78,7 +78,7 @@ export function Marquee() {
       aria-label="Atelier standards"
       onMouseEnter={() => tweenRef.current?.timeScale(0.35)}
       onMouseLeave={() => tweenRef.current?.timeScale(1)}
-      className="relative w-full overflow-hidden border-y border-[#F3EFE6]/12 bg-[#0D0B09] py-4 sm:py-5"
+      className="relative w-full overflow-hidden border-y border-ivory/12 bg-obsidian py-4 sm:py-5"
     >
       <div
         ref={trackRef}

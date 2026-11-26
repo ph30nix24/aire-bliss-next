@@ -87,26 +87,26 @@ export function AtelierPhilosophy() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative w-full bg-[#0D0B09] border-b border-[#F3EFE6]/12 py-24 sm:py-32 lg:py-40 px-6 sm:px-10 lg:px-14"
+      className="relative w-full bg-obsidian border-b border-ivory/12 py-24 sm:py-32 lg:py-40 px-6 sm:px-10 lg:px-14"
     >
-      <div className="mx-auto max-w-[1440px]">
+      <div className="mx-auto max-w-360">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left 5 Columns: Pull-Quote & Provenance Specs */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
               <p
                 data-atelier-reveal
-                className="text-[11px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]"
+                className="text-[11px] font-sans uppercase tracking-[0.22em] text-champagne"
               >
                 04 / THE ATELIER PHILOSOPHY
               </p>
 
               <blockquote
                 data-atelier-reveal
-                className="mt-7 font-serif font-normal text-[clamp(1.85rem,3vw,2.75rem)] leading-[1.16] tracking-[-0.01em] text-[#F3EFE6]"
+                className="mt-7 font-serif font-normal text-[clamp(1.85rem,3vw,2.75rem)] leading-[1.16] tracking-[-0.01em] text-ivory"
               >
                 “Perfume is the quietest architecture we inhabit —{" "}
-                <span className="italic text-[#C8A96A]">
+                <span className="italic text-champagne">
                   small-batch Indian botanicals
                 </span>{" "}
                 macerated until smoke, petal, and amber speak as one.”
@@ -114,7 +114,7 @@ export function AtelierPhilosophy() {
 
               <p
                 data-atelier-reveal
-                className="mt-7 text-[15px] font-light leading-relaxed text-[#9A9288]"
+                className="mt-7 text-[15px] font-light leading-relaxed text-muted"
               >
                 Born in India, every Aire Bliss flacon is compounded at 25%
                 extrait oil concentration and rested for forty-two days in dark
@@ -126,29 +126,29 @@ export function AtelierPhilosophy() {
             {/* Editorial Hairline Specification Ledger */}
             <div
               data-atelier-reveal
-              className="mt-12 border-t border-[#F3EFE6]/12"
+              className="mt-12 border-t border-ivory/12"
             >
-              <div className="flex items-baseline justify-between border-b border-[#F3EFE6]/12 py-4">
-                <span className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#9A9288]">
+              <div className="flex items-baseline justify-between border-b border-ivory/12 py-4">
+                <span className="text-[10px] font-sans uppercase tracking-[0.22em] text-muted">
                   CONCENTRATION
                 </span>
-                <span className="font-serif text-lg text-[#F3EFE6]">
+                <span className="font-serif text-lg text-ivory">
                   25% Extrait de Parfum
                 </span>
               </div>
-              <div className="flex items-baseline justify-between border-b border-[#F3EFE6]/12 py-4">
-                <span className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#9A9288]">
+              <div className="flex items-baseline justify-between border-b border-ivory/12 py-4">
+                <span className="text-[10px] font-sans uppercase tracking-[0.22em] text-muted">
                   MATURATION
                 </span>
-                <span className="font-serif text-lg text-[#F3EFE6]">
+                <span className="font-serif text-lg text-ivory">
                   42-Day Cold Maceration
                 </span>
               </div>
-              <div className="flex items-baseline justify-between border-b border-[#F3EFE6]/12 py-4">
-                <span className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#9A9288]">
+              <div className="flex items-baseline justify-between border-b border-ivory/12 py-4">
+                <span className="text-[10px] font-sans uppercase tracking-[0.22em] text-muted">
                   ORIGIN
                 </span>
-                <span className="font-serif text-lg text-[#C8A96A] italic">
+                <span className="font-serif text-lg text-champagne italic">
                   Hand-Poured in India
                 </span>
               </div>
@@ -159,7 +159,7 @@ export function AtelierPhilosophy() {
           <div className="lg:col-span-7 lg:pt-6">
             <div
               ref={imageWrapRef}
-              className="relative aspect-[16/9] sm:aspect-[2/1] w-full overflow-hidden rounded-none border border-[#F3EFE6]/12 bg-[#161310]"
+              className="relative aspect-video sm:aspect-2/1 w-full overflow-hidden rounded-none border border-ivory/12 bg-surface"
             >
               <Image
                 src="/brandValue.webp"
@@ -170,11 +170,11 @@ export function AtelierPhilosophy() {
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D0B09]/45 via-transparent to-transparent"
+                className="pointer-events-none absolute inset-0 bg-linear-to-t from-obsidian/45 via-transparent to-transparent"
               />
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-4 text-[10px] font-sans uppercase tracking-[0.2em] text-[#9A9288]">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-4 text-[10px] font-sans uppercase tracking-[0.2em] text-muted">
               <span>PLATE IV — THE COMPLETE ATELIER WARDROBE</span>
               <span>KANNAUJ BOTANICALS · MUMBAI COMPOUNDING</span>
             </div>
@@ -255,11 +255,11 @@ export function AtelierFooter() {
   return (
     <footer
       ref={footerRef}
-      className="relative z-0 w-full bg-[#161310] text-[#F3EFE6] border-t border-[#F3EFE6]/12 [@media(min-width:1024px)_and_(min-height:680px)]:sticky [@media(min-width:1024px)_and_(min-height:680px)]:bottom-0"
+      className="relative z-0 w-full bg-surface text-ivory border-t border-ivory/12 [@media(min-width:1024px)_and_(min-height:680px)]:sticky [@media(min-width:1024px)_and_(min-height:680px)]:bottom-0"
     >
-      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 pt-14 sm:pt-16 pb-6">
+      <div className="mx-auto max-w-360 px-6 sm:px-10 lg:px-14 pt-14 sm:pt-16 pb-6">
         {/* Upper Editorial Navigation & Newsletter Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-[#F3EFE6]/12">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-ivory/12">
           {/* Brand Column */}
           <div className="md:col-span-4">
             <div className="flex items-center gap-3">
@@ -270,22 +270,22 @@ export function AtelierFooter() {
                 height={26}
                 className="h-6 w-6 object-contain"
               />
-              <span className="font-serif text-xl tracking-[0.04em] text-[#F3EFE6]">
+              <span className="font-serif text-xl tracking-[0.04em] text-ivory">
                 Aire Bliss
               </span>
             </div>
-            <p className="mt-4 max-w-[300px] text-xs font-light leading-relaxed text-[#9A9288]">
+            <p className="mt-4 max-w-75 text-xs font-light leading-relaxed text-muted">
               A contemporary Indian fine fragrance house dedicated to high-oil
               extrait formulations with unmistakable permanence.
             </p>
-            <p className="mt-5 text-[10px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]">
+            <p className="mt-5 text-[10px] font-sans uppercase tracking-[0.22em] text-champagne">
               MUMBAI · KANNAUJ · NEW DELHI
             </p>
           </div>
 
           {/* Navigation Column */}
           <div className="md:col-span-2">
-            <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#9A9288]">
+            <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-muted">
               NAVIGATION
             </p>
             <ul className="mt-4 space-y-2.5 text-[11px] font-sans uppercase tracking-[0.18em]">
@@ -293,7 +293,7 @@ export function AtelierFooter() {
                 <button
                   type="button"
                   onClick={() => navigateTarget("#hero", 0)}
-                  className="text-[#F3EFE6]/80 hover:text-[#C8A96A] transition-colors cursor-pointer"
+                  className="text-ivory/80 hover:text-champagne transition-colors cursor-pointer"
                 >
                   HOME
                 </button>
@@ -302,7 +302,7 @@ export function AtelierFooter() {
                 <button
                   type="button"
                   onClick={() => navigateTarget("#shop", -20)}
-                  className="text-[#F3EFE6]/80 hover:text-[#C8A96A] transition-colors cursor-pointer"
+                  className="text-ivory/80 hover:text-champagne transition-colors cursor-pointer"
                 >
                   SHOP LEDGER
                 </button>
@@ -311,7 +311,7 @@ export function AtelierFooter() {
                 <button
                   type="button"
                   onClick={() => navigateTarget("#collections", -20)}
-                  className="text-[#F3EFE6]/80 hover:text-[#C8A96A] transition-colors cursor-pointer"
+                  className="text-ivory/80 hover:text-champagne transition-colors cursor-pointer"
                 >
                   COLLECTIONS
                 </button>
@@ -320,7 +320,7 @@ export function AtelierFooter() {
                 <button
                   type="button"
                   onClick={() => navigateTarget("#about", -20)}
-                  className="text-[#F3EFE6]/80 hover:text-[#C8A96A] transition-colors cursor-pointer"
+                  className="text-ivory/80 hover:text-champagne transition-colors cursor-pointer"
                 >
                   ABOUT ATELIER
                 </button>
@@ -330,7 +330,7 @@ export function AtelierFooter() {
 
           {/* Chapters Column */}
           <div className="md:col-span-2">
-            <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#9A9288]">
+            <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-muted">
               CHAPTERS
             </p>
             <ul className="mt-4 space-y-2.5 text-[11px] font-sans uppercase tracking-[0.18em]">
@@ -342,7 +342,7 @@ export function AtelierFooter() {
                     setBestSellerFilter("WOODY & OUD");
                     navigateTarget("#shop", -20);
                   }}
-                  className="text-[#F3EFE6]/80 hover:text-[#C8A96A] transition-colors cursor-pointer"
+                  className="text-ivory/80 hover:text-champagne transition-colors cursor-pointer"
                 >
                   NOIR &amp; OUD
                 </button>
@@ -355,7 +355,7 @@ export function AtelierFooter() {
                     setBestSellerFilter("FLORAL");
                     navigateTarget("#shop", -20);
                   }}
-                  className="text-[#F3EFE6]/80 hover:text-[#C8A96A] transition-colors cursor-pointer"
+                  className="text-ivory/80 hover:text-champagne transition-colors cursor-pointer"
                 >
                   FLORAL &amp; SILK
                 </button>
@@ -368,7 +368,7 @@ export function AtelierFooter() {
                     setBestSellerFilter("WOODY & OUD");
                     navigateTarget("#shop", -20);
                   }}
-                  className="text-[#F3EFE6]/80 hover:text-[#C8A96A] transition-colors cursor-pointer"
+                  className="text-ivory/80 hover:text-champagne transition-colors cursor-pointer"
                 >
                   ROOM FRAGRANCE
                 </button>
@@ -377,7 +377,7 @@ export function AtelierFooter() {
                 <button
                   type="button"
                   onClick={() => navigateTarget("#signature-story", 0)}
-                  className="text-[#F3EFE6]/80 hover:text-[#C8A96A] transition-colors cursor-pointer"
+                  className="text-ivory/80 hover:text-champagne transition-colors cursor-pointer"
                 >
                   DISCOVERY SET
                 </button>
@@ -387,22 +387,22 @@ export function AtelierFooter() {
 
           {/* Newsletter Hairline Input Column */}
           <div className="md:col-span-4">
-            <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]">
+            <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-champagne">
               ATELIER DISPATCH
             </p>
-            <p className="mt-3 text-xs font-light leading-relaxed text-[#9A9288]">
+            <p className="mt-3 text-xs font-light leading-relaxed text-muted">
               Private notes on seasonal harvest batches and numbered atelier
               editions.
             </p>
 
             {subscribed ? (
-              <div className="mt-5 border-b border-[#C8A96A] pb-3 text-xs text-[#C8A96A]">
+              <div className="mt-5 border-b border-champagne pb-3 text-xs text-champagne">
                 Your address has been inscribed in the dispatch ledger.
               </div>
             ) : (
               <form
                 onSubmit={handleSubscribe}
-                className="mt-5 flex items-center border-b border-[#F3EFE6]/25 focus-within:border-[#C8A96A] transition-colors"
+                className="mt-5 flex items-center border-b border-ivory/25 focus-within:border-champagne transition-colors"
               >
                 <label htmlFor="footer-newsletter" className="sr-only">
                   Email address for Atelier Dispatch
@@ -414,11 +414,11 @@ export function AtelierFooter() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="ENTER EMAIL ADDRESS"
-                  className="w-full rounded-none bg-transparent py-3 text-[11px] font-sans uppercase tracking-[0.18em] text-[#F3EFE6] placeholder:text-[#9A9288]/70 focus:outline-none"
+                  className="w-full rounded-none bg-transparent py-3 text-[11px] font-sans uppercase tracking-[0.18em] text-ivory placeholder:text-muted/70 focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="shrink-0 pl-4 py-3 text-[11px] font-sans uppercase tracking-[0.2em] text-[#F3EFE6] hover:text-[#C8A96A] transition-colors cursor-pointer"
+                  className="shrink-0 pl-4 py-3 text-[11px] font-sans uppercase tracking-[0.2em] text-ivory hover:text-champagne transition-colors cursor-pointer"
                 >
                   JOIN →
                 </button>
@@ -432,14 +432,14 @@ export function AtelierFooter() {
           <div
             ref={wordmarkRef}
             aria-hidden="true"
-            className="font-serif font-normal uppercase text-center text-[clamp(3.2rem,14.2vw,13.5rem)] leading-[0.84] tracking-[-0.025em] text-[#F3EFE6]/92 select-none whitespace-nowrap"
+            className="font-serif font-normal uppercase text-center text-[clamp(3.2rem,14.2vw,13.5rem)] leading-[0.84] tracking-tight text-ivory/92 select-none whitespace-nowrap"
           >
             AIRE BLISS
           </div>
         </div>
 
         {/* Bottom Colophon */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-[#F3EFE6]/12 pt-5 text-[10px] font-sans uppercase tracking-[0.22em] text-[#9A9288]">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-ivory/12 pt-5 text-[10px] font-sans uppercase tracking-[0.22em] text-muted">
           <span>© 2026 AIRE BLISS · FINE FRAGRANCE HOUSE</span>
           <span>CRAFTED IN INDIA · 25% EXTRAIT · CRUELTY FREE</span>
         </div>

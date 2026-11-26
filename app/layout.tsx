@@ -35,7 +35,7 @@ export default function RootLayout({
       lang="en"
       className={`${playfair.variable} ${plusJakarta.variable} h-full antialiased dark`}
     >
-      <body className="min-h-full flex flex-col bg-[#0D0B09] text-[#F3EFE6] font-sans">
+      <body className="min-h-full flex flex-col bg-obsidian text-ivory font-sans">
         <SmoothScrollProvider>
           <AtelierStoreProvider>{children}</AtelierStoreProvider>
         </SmoothScrollProvider>

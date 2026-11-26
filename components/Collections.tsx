@@ -83,22 +83,22 @@ export function Collections() {
     <section
       id="collections"
       ref={sectionRef}
-      className="relative w-full bg-[#0D0B09]"
+      className="relative w-full bg-obsidian"
     >
       {/* Editorial Band Header */}
-      <div className="border-b border-[#F3EFE6]/12 px-6 sm:px-10 lg:px-14 py-14 sm:py-16">
-        <div className="mx-auto max-w-[1440px] flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+      <div className="border-b border-ivory/12 px-6 sm:px-10 lg:px-14 py-14 sm:py-16">
+        <div className="mx-auto max-w-360 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div>
-            <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]">
+            <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-champagne">
               03 / OLFACTORY CHAPTERS
             </p>
-            <h2 className="mt-3 font-serif font-normal text-[clamp(2.3rem,4.5vw,3.85rem)] leading-[1.02] tracking-[-0.015em] text-[#F3EFE6]">
+            <h2 className="mt-3 font-serif font-normal text-[clamp(2.3rem,4.5vw,3.85rem)] leading-[1.02] tracking-[-0.015em] text-ivory">
               Three Worlds of{" "}
-              <span className="italic text-[#C8A96A]">Atmosphere</span>
+              <span className="italic text-champagne">Atmosphere</span>
             </h2>
           </div>
 
-          <p className="max-w-[380px] text-xs sm:text-[13px] font-light leading-relaxed text-[#9A9288]">
+          <p className="max-w-95 text-xs sm:text-[13px] font-light leading-relaxed text-muted">
             Hover each olfactory chapter to examine the composition, or enter
             the archive filtered to that wardrobe.
           </p>
@@ -108,7 +108,7 @@ export function Collections() {
       {/* 3-Column Vertical Split (85vh Desktop) */}
       <div
         onMouseLeave={() => setHoveredIdx(null)}
-        className="flex flex-col md:flex-row w-full md:h-[85vh] md:min-h-[540px] md:max-h-[820px] border-b border-[#F3EFE6]/12"
+        className="flex flex-col md:flex-row w-full md:h-[85vh] md:min-h-135 md:max-h-205 border-b border-ivory/12"
       >
         {OLFACTORY_CHAPTERS.map((chapter, idx) => {
           const isHovered = hoveredIdx === idx;
@@ -125,7 +125,7 @@ export function Collections() {
               key={chapter.id}
               data-chapter-panel
               onMouseEnter={() => setHoveredIdx(idx)}
-              className={`group relative min-h-[420px] md:min-h-0 flex-1 ${flexClass} overflow-hidden border-b md:border-b-0 md:border-r last:border-b-0 last:md:border-r-0 border-[#F3EFE6]/12 transition-[flex] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]`}
+              className={`group relative min-h-105 md:min-h-0 flex-1 ${flexClass} overflow-hidden border-b md:border-b-0 md:border-r last:border-b-0 last:md:border-r-0 border-ivory/12 transition-[flex] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]`}
             >
               {/* Background Image with Smooth Hover Scale */}
               <div
@@ -145,29 +145,29 @@ export function Collections() {
               {/* Architectural Vignette */}
               <div
                 aria-hidden="true"
-                className={`pointer-events-none absolute inset-0 transition-opacity duration-500 bg-gradient-to-t from-[#0D0B09]/95 via-[#0D0B09]/70 to-[#0D0B09]/45 ${
+                className={`pointer-events-none absolute inset-0 transition-opacity duration-500 bg-linear-to-t from-obsidian/95 via-obsidian/70 to-obsidian/45 ${
                   hasHover && !isHovered ? "opacity-95" : "opacity-85"
                 }`}
               />
 
               {/* Top Index Strip */}
               <div className="relative z-10 flex h-full flex-col justify-between p-7 sm:p-9 lg:p-11">
-                <div className="flex items-center justify-between border-b border-[#F3EFE6]/15 pb-4">
-                  <span className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]">
+                <div className="flex items-center justify-between border-b border-ivory/15 pb-4">
+                  <span className="text-[10px] font-sans uppercase tracking-[0.22em] text-champagne">
                     {chapter.kicker}
                   </span>
-                  <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#F3EFE6]/70">
+                  <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-ivory/70">
                     {chapter.scentsCount}
                   </span>
                 </div>
 
                 {/* Bottom Content Block */}
                 <div>
-                  <h3 className="font-serif font-normal text-[clamp(1.65rem,2.4vw,2.35rem)] leading-[1.08] tracking-[0.01em] text-[#F3EFE6]">
+                  <h3 className="font-serif font-normal text-[clamp(1.65rem,2.4vw,2.35rem)] leading-[1.08] tracking-[0.01em] text-ivory">
                     {chapter.title}
                   </h3>
 
-                  <p className="mt-2 text-xs sm:text-[13px] font-light text-[#F3EFE6]/75 max-w-[340px]">
+                  <p className="mt-2 text-xs sm:text-[13px] font-light text-ivory/75 max-w-85">
                     {chapter.subtitle}
                   </p>
 
@@ -179,7 +179,7 @@ export function Collections() {
                         : "md:max-h-0 md:opacity-0 md:mt-0"
                     } mt-5 max-h-40 opacity-100`}
                   >
-                    <p className="text-xs leading-relaxed text-[#9A9288] max-w-[340px]">
+                    <p className="text-xs leading-relaxed text-muted max-w-85">
                       {chapter.description}
                     </p>
                   </div>
@@ -190,8 +190,8 @@ export function Collections() {
                       onClick={() => handleExplore(chapter.id)}
                       className={`inline-flex items-center gap-3 border-b pb-1.5 text-[11px] font-sans uppercase tracking-[0.2em] transition-all duration-300 cursor-pointer ${
                         isHovered
-                          ? "border-[#C8A96A] text-[#C8A96A]"
-                          : "border-[#F3EFE6]/45 text-[#F3EFE6] md:opacity-80 group-hover:opacity-100"
+                          ? "border-champagne text-champagne"
+                          : "border-ivory/45 text-ivory md:opacity-80 group-hover:opacity-100"
                       }`}
                     >
                       <span>EXPLORE CHAPTER →</span>

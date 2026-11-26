@@ -111,6 +111,57 @@ body {
   display: none;
 }
 
+/* Custom thin #C8A96A architectural range input */
+.atelier-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 1px;
+  background: rgba(243, 239, 230, 0.2);
+  outline: none;
+  cursor: pointer;
+}
+
+.atelier-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 0px;
+  background: #C8A96A;
+  border: 1px solid #0D0B09;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.atelier-range::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: #F3EFE6;
+}
+
+.atelier-range::-moz-range-track {
+  height: 1px;
+  background: rgba(243, 239, 230, 0.2);
+}
+
+.atelier-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 0px;
+  background: #C8A96A;
+  border: 1px solid #0D0B09;
+  cursor: pointer;
+}
+
+/* Preserve dark obsidian field background when browser autofills credentials */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #F3EFE6;
+  caret-color: #F3EFE6;
+  transition: background-color 500000s ease-in-out 0s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -29,7 +30,6 @@ export function BestSellersShowcase() {
   const mobileRailRef = useRef<HTMLDivElement>(null);
 
   const [page, setPage] = useState(0);
-  const [showAll, setShowAll] = useState(false);
   const [justAddedId, setJustAddedId] = useState<string | null>(null);
 
   const filteredProducts = useMemo(() => {
@@ -43,10 +43,10 @@ export function BestSellersShowcase() {
   const safePage = Math.min(page, totalPages - 1);
 
   const desktopProducts = useMemo(() => {
-    if (showAll || bestSellerFilter !== "ALL") return filteredProducts;
+    if (bestSellerFilter !== "ALL") return filteredProducts;
     const start = safePage * 4;
     return filteredProducts.slice(start, start + 4);
-  }, [filteredProducts, safePage, showAll, bestSellerFilter]);
+  }, [filteredProducts, safePage, bestSellerFilter]);
 
   // Keep downstream ScrollTrigger pins accurate when section height changes
   useEffect(() => {
@@ -54,7 +54,7 @@ export function BestSellersShowcase() {
       refreshScrollTrigger();
     }, 60);
     return () => window.clearTimeout(id);
-  }, [bestSellerFilter, showAll, safePage, refreshScrollTrigger]);
+  }, [bestSellerFilter, safePage, refreshScrollTrigger]);
 
   // GSAP ScrollTrigger stagger-reveal on viewport enter
   useEffect(() => {
@@ -109,21 +109,7 @@ export function BestSellersShowcase() {
   const handleFilterChange = (tab: BestSellerFilter) => {
     setBestSellerFilter(tab);
     setPage(0);
-    if (tab !== "ALL") {
-      setShowAll(false);
-    }
     mobileRailRef.current?.scrollTo({ left: 0, behavior: "smooth" });
-  };
-
-  const handleToggleShopAll = () => {
-    if (showAll && bestSellerFilter === "ALL") {
-      setShowAll(false);
-      setPage(0);
-    } else {
-      setBestSellerFilter("ALL");
-      setShowAll(true);
-      setPage(0);
-    }
   };
 
   const scrollMobileByCard = (direction: -1 | 1) => {
@@ -144,7 +130,6 @@ export function BestSellersShowcase() {
       scrollMobileByCard(-1);
       return;
     }
-    setShowAll(false);
     setPage((prev) => (prev - 1 + totalPages) % totalPages);
   };
 
@@ -153,7 +138,6 @@ export function BestSellersShowcase() {
       scrollMobileByCard(1);
       return;
     }
-    setShowAll(false);
     setPage((prev) => (prev + 1) % totalPages);
   };
 
@@ -170,17 +154,17 @@ export function BestSellersShowcase() {
       id="shop"
       ref={sectionRef}
       aria-label="Best Sellers"
-      className="relative w-full bg-[#0D0B09] py-24 sm:py-32 lg:py-36 px-6 sm:px-10 lg:px-14"
+      className="relative w-full bg-obsidian py-24 sm:py-32 lg:py-36 px-6 sm:px-10 lg:px-14"
     >
-      <div className="mx-auto max-w-[1440px]">
+      <div className="mx-auto max-w-360">
         {/* 1. Editorial Header Row */}
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between pb-12 sm:pb-14">
           <div>
-            <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]">
+            <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-champagne">
               — MOST LOVED · 50 ML EXTRAIT
             </p>
-            <h2 className="mt-4 font-serif font-normal text-[clamp(2.5rem,4.8vw,4.35rem)] leading-[1.0] tracking-[-0.015em] text-[#F3EFE6]">
-              Best <span className="italic text-[#C8A96A]">Sellers</span>
+            <h2 className="mt-4 font-serif font-normal text-[clamp(2.5rem,4.8vw,4.35rem)] leading-none tracking-[-0.015em] text-ivory">
+              Best <span className="italic text-champagne">Sellers</span>
             </h2>
           </div>
 
@@ -202,13 +186,13 @@ export function BestSellersShowcase() {
                     onClick={() => handleFilterChange(tab)}
                     className={`relative pb-1.5 text-[11px] font-sans uppercase tracking-[0.2em] transition-colors duration-300 cursor-pointer ${
                       isActive
-                        ? "text-[#F3EFE6]"
-                        : "text-[#9A9288] hover:text-[#F3EFE6]"
+                        ? "text-ivory"
+                        : "text-muted hover:text-ivory"
                     }`}
                   >
                     {tab}
                     <span
-                      className={`absolute left-0 bottom-0 h-[1px] bg-[#C8A96A] transition-all duration-300 ${
+                      className={`absolute left-0 bottom-0 h-px bg-champagne transition-all duration-300 ${
                         isActive ? "w-full opacity-100" : "w-0 opacity-0"
                       }`}
                     />
@@ -219,39 +203,36 @@ export function BestSellersShowcase() {
 
             <div className="flex items-center gap-5">
               {/* Minimal Carousel Arrows */}
-              {!showAll && totalPages > 1 && (
-                <div className="hidden md:flex items-center gap-2 text-sm text-[#9A9288]">
+              {totalPages > 1 && (
+                <div className="hidden md:flex items-center gap-2 text-sm text-muted">
                   <button
                     type="button"
                     onClick={handlePrev}
                     aria-label="Previous fragrances"
-                    className="px-2 py-1 hover:text-[#F3EFE6] transition-colors cursor-pointer"
+                    className="px-2 py-1 hover:text-ivory transition-colors cursor-pointer"
                   >
                     ←
                   </button>
-                  <span className="text-[10px] font-sans tracking-[0.2em] tabular-nums text-[#9A9288]">
+                  <span className="text-[10px] font-sans tracking-[0.2em] tabular-nums text-muted">
                     0{safePage + 1}/0{totalPages}
                   </span>
                   <button
                     type="button"
                     onClick={handleNext}
                     aria-label="Next fragrances"
-                    className="px-2 py-1 hover:text-[#F3EFE6] transition-colors cursor-pointer"
+                    className="px-2 py-1 hover:text-ivory transition-colors cursor-pointer"
                   >
                     →
                   </button>
                 </div>
               )}
 
-              <button
-                type="button"
-                onClick={handleToggleShopAll}
-                className="border-b border-[#F3EFE6]/45 pb-1 text-[11px] font-sans uppercase tracking-[0.2em] text-[#F3EFE6] transition-colors duration-300 hover:border-[#C8A96A] hover:text-[#C8A96A] cursor-pointer"
+              <Link
+                href="/shop"
+                className="border-b border-ivory/45 pb-1 text-[11px] font-sans uppercase tracking-[0.2em] text-ivory transition-colors duration-300 hover:border-champagne hover:text-champagne"
               >
-                {showAll && bestSellerFilter === "ALL"
-                  ? "SHOW CURATED 4"
-                  : "SHOP ALL →"}
-              </button>
+                SHOP ALL →
+              </Link>
             </div>
           </div>
         </div>
@@ -286,9 +267,9 @@ export function BestSellersShowcase() {
             ))}
           </div>
 
-          <div className="mt-6 flex items-center justify-between text-[10px] font-sans uppercase tracking-[0.2em] text-[#9A9288]">
+          <div className="mt-6 flex items-center justify-between text-[10px] font-sans uppercase tracking-[0.2em] text-muted">
             <span>SWIPE TO BROWSE ({filteredProducts.length})</span>
-            <div className="flex items-center gap-3 text-sm text-[#F3EFE6]">
+            <div className="flex items-center gap-3 text-sm text-ivory">
               <button
                 type="button"
                 onClick={handlePrev}

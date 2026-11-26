@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
 import { useSmoothScroll } from "@/components/SmoothScrollProvider";
@@ -33,7 +34,9 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const effectiveActiveSection: NavSectionId =
-    pathname.startsWith("/product") ? "shop" : activeSection;
+    pathname === "/shop" || pathname.startsWith("/product")
+      ? "shop"
+      : activeSection;
 
   useEffect(() => {
     const onScroll = () => {
@@ -75,6 +78,10 @@ export function Navbar() {
   const handleNavClick = (id: NavSectionId, target: string) => {
     setActiveSection(id);
     setMobileMenuOpen(false);
+    if (id === "shop" && pathname !== "/") {
+      router.push("/shop");
+      return;
+    }
     if (pathname !== "/") {
       router.push(id === "hero" ? "/" : `/${target}`);
       return;
@@ -87,16 +94,16 @@ export function Navbar() {
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-colors duration-500 ${
           scrolled || mobileMenuOpen
-            ? "bg-[#0D0B09]/80 backdrop-blur-md border-b border-[#F3EFE6]/10"
+            ? "bg-obsidian/80 backdrop-blur-md border-b border-ivory/10"
             : "bg-transparent border-b border-transparent"
         }`}
       >
-        <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6 sm:px-10 lg:px-14">
+        <div className="mx-auto flex h-20 max-w-360 items-center justify-between px-6 sm:px-10 lg:px-14">
           {/* Left: Emblem + Wordmark */}
           <button
             type="button"
             onClick={() => handleNavClick("hero", "#hero")}
-            className="flex items-center gap-3 text-left cursor-pointer group"
+            className="flex shrink-0 items-center gap-2.5 sm:gap-3 text-left cursor-pointer group"
             aria-label="Aire Bliss — Return to top"
           >
             <Image
@@ -104,9 +111,9 @@ export function Navbar() {
               alt="Aire Bliss crest"
               width={28}
               height={28}
-              className="h-7 w-7 object-contain transition-transform duration-500 group-hover:scale-105"
+              className="h-7 w-7 shrink-0 object-contain transition-transform duration-500 group-hover:scale-105"
             />
-            <span className="font-serif text-[22px] sm:text-[24px] font-normal tracking-[0.04em] text-[#F3EFE6] leading-none">
+            <span className="whitespace-nowrap font-serif text-[21px] sm:text-[24px] font-normal tracking-[0.04em] text-ivory leading-none">
               Aire Bliss
             </span>
           </button>
@@ -125,13 +132,13 @@ export function Navbar() {
                   onClick={() => handleNavClick(item.id, item.target)}
                   className={`relative py-1 text-[11px] font-sans uppercase tracking-[0.2em] transition-colors duration-300 cursor-pointer ${
                     isActive
-                      ? "text-[#F3EFE6]"
-                      : "text-[#9A9288] hover:text-[#F3EFE6]"
+                      ? "text-ivory"
+                      : "text-muted hover:text-ivory"
                   }`}
                 >
                   {item.label}
                   <span
-                    className={`absolute left-0 -bottom-0.5 h-[1px] bg-[#C8A96A] transition-all duration-300 ${
+                    className={`absolute left-0 -bottom-0.5 h-1px bg-champagne transition-all duration-300 ${
                       isActive ? "w-full opacity-100" : "w-0 opacity-0"
                     }`}
                   />
@@ -149,9 +156,9 @@ export function Navbar() {
               }
               aria-label="Search fragrances"
               aria-expanded={activePanel === "search"}
-              className="p-2 text-[#F3EFE6]/85 hover:text-[#C8A96A] transition-colors duration-300 cursor-pointer"
+              className="p-2 text-ivory/85 hover:text-champagne transition-colors duration-300 cursor-pointer"
             >
-              <Search className="h-[17px] w-[17px]" strokeWidth={1.35} />
+              <Search className="h-4.25 w-4.25" strokeWidth={1.35} />
             </button>
 
             <button
@@ -161,11 +168,11 @@ export function Navbar() {
               }
               aria-label={`Saved fragrances (${wishlistIds.length})`}
               aria-expanded={activePanel === "wishlist"}
-              className="relative p-2 text-[#F3EFE6]/85 hover:text-[#C8A96A] transition-colors duration-300 cursor-pointer"
+              className="relative p-2 text-ivory/85 hover:text-champagne transition-colors duration-300 cursor-pointer"
             >
-              <Heart className="h-[17px] w-[17px]" strokeWidth={1.35} />
+              <Heart className="h-4.25 w-4.25" strokeWidth={1.35} />
               {wishlistIds.length > 0 && (
-                <span className="absolute top-1 right-1 flex h-[14px] min-w-[14px] items-center justify-center rounded-none bg-[#C8A96A] px-0.5 text-[9px] font-medium leading-none text-[#0D0B09] tabular-nums">
+                <span className="absolute top-1 right-1 flex h-3.5 min-w-3.5 items-center justify-center rounded-none bg-champagne px-0.5 text-[9px] font-medium leading-none text-obsidian tabular-nums">
                   {wishlistIds.length}
                 </span>
               )}
@@ -178,36 +185,45 @@ export function Navbar() {
               }
               aria-label={`Shopping bag (${bagCount} items)`}
               aria-expanded={activePanel === "bag"}
-              className="flex items-center gap-1.5 p-2 text-[#F3EFE6]/85 hover:text-[#C8A96A] transition-colors duration-300 cursor-pointer"
+              className="flex items-center gap-1.5 p-2 text-ivory/85 hover:text-champagne transition-colors duration-300 cursor-pointer"
             >
-              <ShoppingBag className="h-[17px] w-[17px]" strokeWidth={1.35} />
+              <ShoppingBag className="h-4.25 w-4.25" strokeWidth={1.35} />
               <span
-                className={`flex h-[16px] min-w-[16px] items-center justify-center rounded-none px-1 text-[9px] font-medium leading-none tabular-nums transition-colors ${
+                className={`flex h-4 min-w-4 items-center justify-center rounded-none px-1 text-[9px] font-medium leading-none tabular-nums transition-colors ${
                   bagCount > 0
-                    ? "bg-[#C8A96A] text-[#0D0B09]"
-                    : "border border-[#F3EFE6]/25 bg-[#0D0B09] text-[#F3EFE6]"
+                    ? "bg-champagne text-obsidian"
+                    : "border border-ivory/25 bg-obsidian text-ivory"
                 }`}
               >
                 {bagCount}
               </span>
             </button>
 
-            <button
-              type="button"
-              onClick={() =>
-                setActivePanel(activePanel === "signin" ? null : "signin")
-              }
-              className="hidden sm:inline-block border-l border-[#F3EFE6]/12 pl-5 text-[11px] font-sans uppercase tracking-[0.2em] text-[#F3EFE6]/90 hover:text-[#C8A96A] transition-colors duration-300 cursor-pointer"
-            >
-              {signedInEmail ? "ATELIER" : "SIGN IN"}
-            </button>
+            {signedInEmail ? (
+              <button
+                type="button"
+                onClick={() =>
+                  setActivePanel(activePanel === "signin" ? null : "signin")
+                }
+                className="hidden sm:inline-block border-l border-ivory/12 pl-5 text-[11px] font-sans uppercase tracking-[0.2em] text-champagne hover:text-ivory transition-colors duration-300 cursor-pointer"
+              >
+                ATELIER
+              </button>
+            ) : (
+              <Link
+                href="/login"
+                className="hidden sm:inline-block border-l border-ivory/12 pl-5 text-[11px] font-sans uppercase tracking-[0.2em] text-ivory/90 hover:text-champagne transition-colors duration-300"
+              >
+                SIGN IN
+              </Link>
+            )}
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
-              className="p-2 text-[#F3EFE6] md:hidden cursor-pointer"
+              className="p-2 text-ivory md:hidden cursor-pointer"
             >
               {mobileMenuOpen ? (
                 <X className="h-5 w-5" strokeWidth={1.35} />
@@ -220,7 +236,7 @@ export function Navbar() {
 
         {/* Mobile Editorial Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-[#F3EFE6]/12 bg-[#0D0B09] px-6 py-8">
+          <div className="md:hidden border-t border-ivory/12 bg-obsidian px-6 py-8">
             <nav aria-label="Mobile navigation" className="flex flex-col">
               {NAV_ITEMS.map((item) => {
                 const isActive = effectiveActiveSection === item.id;
@@ -229,28 +245,39 @@ export function Navbar() {
                     key={item.id}
                     type="button"
                     onClick={() => handleNavClick(item.id, item.target)}
-                    className={`flex items-center justify-between border-b border-[#F3EFE6]/12 py-4 text-left text-[11px] font-sans uppercase tracking-[0.22em] cursor-pointer ${
-                      isActive ? "text-[#C8A96A]" : "text-[#F3EFE6]"
+                    className={`flex items-center justify-between border-b border-ivory/12 py-4 text-left text-[11px] font-sans uppercase tracking-[0.22em] cursor-pointer ${
+                      isActive ? "text-champagne" : "text-ivory"
                     }`}
                   >
                     <span>{item.label}</span>
-                    <span className="font-serif italic text-sm text-[#9A9288]">
+                    <span className="font-serif italic text-sm text-muted">
                       →
                     </span>
                   </button>
                 );
               })}
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setActivePanel("signin");
-                }}
-                className="flex items-center justify-between pt-5 text-left text-[11px] font-sans uppercase tracking-[0.22em] text-[#9A9288] hover:text-[#F3EFE6] cursor-pointer"
-              >
-                <span>{signedInEmail ? "ATELIER MEMBER" : "SIGN IN"}</span>
-                <span>→</span>
-              </button>
+              {signedInEmail ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setActivePanel("signin");
+                  }}
+                  className="flex items-center justify-between pt-5 text-left text-[11px] font-sans uppercase tracking-[0.22em] text-champagne hover:text-ivory cursor-pointer"
+                >
+                  <span>ATELIER MEMBER</span>
+                  <span>→</span>
+                </button>
+              ) : (
+                <Link
+                  href="/login"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-between pt-5 text-left text-[11px] font-sans uppercase tracking-[0.22em] text-muted hover:text-ivory"
+                >
+                  <span>SIGN IN</span>
+                  <span>→</span>
+                </Link>
+              )}
             </nav>
           </div>
         )}
