@@ -33,10 +33,12 @@ export function Navbar() {
   const [activeSection, setActiveSection] = useState<NavSectionId>("hero");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const effectiveActiveSection: NavSectionId =
+  const effectiveActiveSection: NavSectionId | null =
     pathname === "/shop" || pathname.startsWith("/product")
       ? "shop"
-      : activeSection;
+      : pathname === "/"
+        ? activeSection
+        : null;
 
   useEffect(() => {
     const onScroll = () => {
@@ -209,6 +211,13 @@ export function Navbar() {
               >
                 ATELIER
               </button>
+            ) : pathname === "/account" ? (
+              <Link
+                href="/account"
+                className="hidden sm:inline-block border-l border-ivory/12 pl-5 text-[11px] font-sans uppercase tracking-[0.2em] text-champagne hover:text-ivory transition-colors duration-300"
+              >
+                ATELIER
+              </Link>
             ) : (
               <Link
                 href="/login"
@@ -268,6 +277,15 @@ export function Navbar() {
                   <span>ATELIER MEMBER</span>
                   <span>→</span>
                 </button>
+              ) : pathname === "/account" ? (
+                <Link
+                  href="/account"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-between pt-5 text-left text-[11px] font-sans uppercase tracking-[0.22em] text-champagne hover:text-ivory"
+                >
+                  <span>ATELIER MEMBER</span>
+                  <span>→</span>
+                </Link>
               ) : (
                 <Link
                   href="/login"

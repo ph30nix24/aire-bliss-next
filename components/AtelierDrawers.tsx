@@ -27,6 +27,7 @@ export function AtelierDrawers() {
     signedInName,
     signIn,
     signOut,
+    placeOrderFromBag,
   } = useAtelierStore();
 
   const pathname = usePathname();
@@ -36,9 +37,15 @@ export function AtelierDrawers() {
   const [emailInput, setEmailInput] = useState("");
   const [bagCheckedOut, setBagCheckedOut] = useState(false);
 
+  const closeDrawer = () => {
+    setBagCheckedOut(false);
+    setActivePanel(null);
+  };
+
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape" && activePanel) {
+        setBagCheckedOut(false);
         setActivePanel(null);
       }
     };
@@ -74,7 +81,7 @@ export function AtelierDrawers() {
   return (
     <div
       className="fixed inset-0 z-70 flex justify-end bg-obsidian/75 backdrop-blur-sm"
-      onClick={() => setActivePanel(null)}
+      onClick={closeDrawer}
     >
       <aside
         role="dialog"
@@ -110,7 +117,7 @@ export function AtelierDrawers() {
 
           <button
             type="button"
-            onClick={() => setActivePanel(null)}
+            onClick={closeDrawer}
             aria-label="Close panel"
             className="p-2 border border-ivory/15 text-ivory hover:border-champagne hover:text-champagne transition-colors cursor-pointer"
           >
@@ -121,7 +128,27 @@ export function AtelierDrawers() {
         {/* BAG PANEL */}
         {activePanel === "bag" && (
           <div className="flex flex-1 flex-col justify-between p-7">
-            {bagItems.length === 0 ? (
+            {bagCheckedOut ? (
+              <div className="my-auto py-10 space-y-6">
+                <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-champagne">
+                  DISPATCH RESERVED
+                </p>
+                <p className="font-serif text-2xl text-ivory">
+                  Your atelier order has been inscribed.
+                </p>
+                <p className="text-sm font-light leading-relaxed text-muted">
+                  Atelier dispatch reserved. A private concierge note has been
+                  prepared and recorded in your Order History.
+                </p>
+                <Link
+                  href="/account?tab=orders"
+                  onClick={closeDrawer}
+                  className="inline-block rounded-none bg-ivory px-6 py-3.5 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-obsidian hover:bg-champagne transition-colors"
+                >
+                  VIEW ORDER HISTORY →
+                </Link>
+              </div>
+            ) : bagItems.length === 0 ? (
               <div className="my-auto py-12">
                 <p className="font-serif text-2xl text-ivory">
                   Your selection is empty.
@@ -236,20 +263,16 @@ export function AtelierDrawers() {
                   <p className="mt-3 text-[11px] text-muted">
                     Complimentary hand-wrapped packaging from our Indian atelier.
                   </p>
-                  {bagCheckedOut ? (
-                    <div className="mt-5 border border-champagne/40 bg-obsidian p-4 text-xs leading-relaxed text-ivory">
-                      Atelier dispatch reserved. A private concierge note has
-                      been prepared for your order.
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setBagCheckedOut(true)}
-                      className="mt-6 w-full rounded-none bg-ivory py-4 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-obsidian hover:bg-champagne transition-colors cursor-pointer"
-                    >
-                      PROCEED TO DISPATCH →
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      placeOrderFromBag();
+                      setBagCheckedOut(true);
+                    }}
+                    className="mt-6 w-full rounded-none bg-ivory py-4 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-obsidian hover:bg-champagne transition-colors cursor-pointer"
+                  >
+                    PROCEED TO DISPATCH →
+                  </button>
                 </div>
               </>
             )}
@@ -429,13 +452,22 @@ export function AtelierDrawers() {
                   Your private scent wardrobe and small-batch dispatch requests
                   are linked to this profile.
                 </p>
-                <button
-                  type="button"
-                  onClick={signOut}
-                  className="mt-8 border border-ivory/20 px-6 py-3.5 text-[11px] font-sans uppercase tracking-[0.2em] text-ivory hover:border-champagne hover:text-champagne transition-colors cursor-pointer"
-                >
-                  SIGN OUT
-                </button>
+                <div className="mt-8 flex flex-col gap-3">
+                  <Link
+                    href="/account"
+                    onClick={closeDrawer}
+                    className="w-full rounded-none bg-ivory px-6 py-3.5 text-center text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-obsidian hover:bg-champagne transition-colors"
+                  >
+                    MEMBER ACCOUNT →
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={signOut}
+                    className="w-full rounded-none border border-ivory/20 px-6 py-3.5 text-[11px] font-sans uppercase tracking-[0.2em] text-ivory hover:border-champagne hover:text-champagne transition-colors cursor-pointer"
+                  >
+                    SIGN OUT
+                  </button>
+                </div>
               </div>
             ) : (
               <div className="py-4 space-y-6">
