@@ -23,7 +23,7 @@ export function HairlineInput({
     <div data-auth-reveal>
       <label
         htmlFor={id}
-        className="block text-[10px] font-sans uppercase tracking-[0.22em] text-[#9A9288]"
+        className="block text-[10px] font-sans uppercase tracking-[0.22em] text-muted"
       >
         {label}
       </label>
@@ -31,7 +31,7 @@ export function HairlineInput({
         <input
           id={id}
           {...inputProps}
-          className={`w-full bg-transparent border-0 border-b border-[#F3EFE6]/20 focus:border-[#C8A96A] rounded-none px-0 py-3 text-sm text-[#F3EFE6] placeholder:text-[#9A9288]/60 outline-none transition-colors ${
+          className={`w-full bg-transparent border-0 border-b border-ivory/20 focus:border-champagne rounded-none px-0 py-3 text-sm text-ivory placeholder:text-muted/60 outline-none transition-colors ${
             rightSlot ? "pr-10" : ""
           } ${className}`}
         />
@@ -73,7 +73,7 @@ export function PasswordHairlineInput({
           onClick={() => setVisible((prev) => !prev)}
           aria-label={visible ? "Hide password" : "Show password"}
           aria-pressed={visible}
-          className="p-1.5 text-[#9A9288] hover:text-[#F3EFE6] transition-colors cursor-pointer"
+          className="p-1.5 text-muted hover:text-ivory transition-colors cursor-pointer"
         >
           {visible ? (
             <EyeOff className="h-4 w-4" strokeWidth={1.35} />
@@ -105,7 +105,7 @@ export function AuthSquareCheckbox({
   return (
     <label
       htmlFor={id}
-      className="group inline-flex items-center gap-3 text-xs font-light text-[#9A9288] hover:text-[#F3EFE6] transition-colors cursor-pointer select-none"
+      className="group inline-flex items-center gap-3 text-xs font-light text-muted hover:text-ivory transition-colors cursor-pointer select-none"
     >
       <input
         id={id}
@@ -118,8 +118,8 @@ export function AuthSquareCheckbox({
         aria-hidden="true"
         className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-none border transition-colors ${
           checked
-            ? "border-[#C8A96A] bg-[#C8A96A] text-[#0D0B09]"
-            : "border-[#F3EFE6]/30 bg-transparent group-hover:border-[#C8A96A]/70"
+            ? "border-champagne bg-champagne text-obsidian"
+            : "border-ivory/30 bg-transparent group-hover:border-champagne/70"
         }`}
       >
         {checked && <Check className="h-3 w-3" strokeWidth={2.2} />}
@@ -150,7 +150,7 @@ export function AuthSubmitButton({
       data-auth-reveal
       type="submit"
       disabled={loading || disabled}
-      className="w-full rounded-none bg-[#F3EFE6] py-4 text-[11px] font-sans font-medium uppercase tracking-[0.22em] text-[#0D0B09] transition-colors duration-300 hover:bg-[#C8A96A] flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-65 disabled:cursor-not-allowed"
+      className="w-full rounded-none bg-ivory py-4 text-[11px] font-sans font-medium uppercase tracking-[0.22em] text-obsidian transition-colors duration-300 hover:bg-champagne flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-65 disabled:cursor-not-allowed"
     >
       {loading ? (
         <>

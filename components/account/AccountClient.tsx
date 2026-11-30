@@ -92,28 +92,28 @@ export function AccountClient() {
   };
 
   return (
-    <div className="bg-[#0D0B09] text-[#F3EFE6]">
+    <div className="bg-obsidian text-ivory">
       {/* 1. EDITORIAL ACCOUNT HEADER */}
-      <header className="pt-32 pb-12 border-b border-[#F3EFE6]/10">
-        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <header className="pt-32 pb-12 border-b border-ivory/10">
+        <div className="mx-auto max-w-360 px-6 sm:px-10 lg:px-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]">
+            <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-champagne">
               — PRIVATE ATELIER · MEMBER ACCOUNT
             </p>
-            <h1 className="mt-3 font-serif font-normal text-[clamp(2.35rem,4.4vw,3.8rem)] leading-[1.04] tracking-[-0.02em] text-[#F3EFE6]">
+            <h1 className="mt-3 font-serif font-normal text-[clamp(2.35rem,4.4vw,3.8rem)] leading-[1.04] tracking-[-0.02em] text-ivory">
               Welcome,{" "}
-              <span className="italic text-[#C8A96A]">{firstName}</span>
+              <span className="italic text-champagne">{firstName}</span>
             </h1>
           </div>
 
           <div className="flex flex-wrap items-center gap-6 md:pb-1">
-            <span className="text-[11px] font-sans uppercase tracking-[0.18em] text-[#9A9288]">
+            <span className="text-[11px] font-sans uppercase tracking-[0.18em] text-muted">
               {displayEmail}
             </span>
             <button
               type="button"
               onClick={handleSignOut}
-              className="border-b border-[#F3EFE6]/30 pb-0.5 text-[11px] font-sans uppercase tracking-[0.2em] text-[#F3EFE6] hover:border-[#C8A96A] hover:text-[#C8A96A] transition-colors cursor-pointer"
+              className="border-b border-ivory/30 pb-0.5 text-[11px] font-sans uppercase tracking-[0.2em] text-ivory hover:border-champagne hover:text-champagne transition-colors cursor-pointer"
             >
               SIGN OUT →
             </button>
@@ -122,13 +122,13 @@ export function AccountClient() {
       </header>
 
       {/* 2. TWO-COLUMN ARCHITECTURAL LAYOUT */}
-      <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 pt-8 pb-24 lg:py-16">
+      <div className="mx-auto max-w-360 px-6 sm:px-10 lg:px-14 pt-8 pb-24 lg:py-16">
         <div className="flex flex-col lg:flex-row items-start">
           {/* Left Column: Sticky Desktop Nav / Horizontal Scrollable Mobile Tab Bar */}
           <aside className="w-full lg:w-64 shrink-0 lg:sticky lg:top-28 lg:pr-8">
             <nav
               aria-label="Member account sections"
-              className="overflow-x-auto no-scrollbar border-b border-[#F3EFE6]/10 pb-4 mb-10 lg:overflow-visible lg:border-b-0 lg:pb-0 lg:mb-0"
+              className="overflow-x-auto no-scrollbar border-b border-ivory/10 pb-4 mb-10 lg:overflow-visible lg:border-b-0 lg:pb-0 lg:mb-0"
             >
               <div
                 role="tablist"
@@ -148,8 +148,8 @@ export function AccountClient() {
                       onClick={() => handleSelectTab(tab.id)}
                       className={`text-left text-[10.5px] font-sans uppercase tracking-[0.16em] transition-colors duration-300 whitespace-nowrap cursor-pointer border-b-2 lg:border-b-0 lg:border-l-2 pb-2 lg:pb-0 lg:pl-4 ${
                         isActive
-                          ? "border-[#C8A96A] text-[#C8A96A]"
-                          : "border-transparent text-[#9A9288] hover:text-[#F3EFE6]"
+                          ? "border-champagne text-champagne"
+                          : "border-transparent text-muted hover:text-ivory"
                       }`}
                     >
                       {tab.label}
@@ -161,7 +161,7 @@ export function AccountClient() {
           </aside>
 
           {/* Right Column: Active Editorial View */}
-          <div className="flex-1 w-full min-w-0 lg:pl-16 lg:border-l border-[#F3EFE6]/10 min-h-[55vh]">
+          <div className="flex-1 w-full min-w-0 lg:pl-16 lg:border-l border-ivory/10 min-h-[55vh]">
             <div
               ref={panelRef}
               key={activeTab}

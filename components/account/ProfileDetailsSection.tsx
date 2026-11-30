@@ -104,16 +104,16 @@ export function ProfileDetailsSection() {
   return (
     <section aria-labelledby="account-profile-heading" className="max-w-2xl">
       <div>
-        <p className="text-[10px] font-sans uppercase tracking-[0.24em] text-[#C8A96A]">
+        <p className="text-[10px] font-sans uppercase tracking-[0.24em] text-champagne">
           01 / PERSONAL LEDGER
         </p>
         <h2
           id="account-profile-heading"
-          className="mt-2 font-serif text-3xl sm:text-4xl font-normal tracking-[-0.01em] text-[#F3EFE6]"
+          className="mt-2 font-serif text-3xl sm:text-4xl font-normal tracking-[-0.01em] text-ivory"
         >
           Profile Details
         </h2>
-        <p className="mt-2.5 text-sm font-light leading-relaxed text-[#9A9288]">
+        <p className="mt-2.5 text-sm font-light leading-relaxed text-muted">
           Maintain your private atelier identity, correspondence address, and
           security preferences.
         </p>
@@ -173,7 +173,7 @@ export function ProfileDetailsSection() {
         <div>
           <p
             id="account-gender-label"
-            className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#9A9288]"
+            className="text-[10px] font-sans uppercase tracking-[0.22em] text-muted"
           >
             GENDER
           </p>
@@ -196,8 +196,8 @@ export function ProfileDetailsSection() {
                   }}
                   className={`flex items-center justify-between rounded-none border px-4 py-3 text-left text-[11px] font-sans uppercase tracking-[0.18em] transition-colors cursor-pointer ${
                     selected
-                      ? "border-[#C8A96A] bg-[#161310] text-[#F3EFE6]"
-                      : "border-[#F3EFE6]/15 bg-transparent text-[#9A9288] hover:border-[#F3EFE6]/35 hover:text-[#F3EFE6]"
+                      ? "border-champagne bg-surface text-ivory"
+                      : "border-ivory/15 bg-transparent text-muted hover:border-ivory/35 hover:text-ivory"
                   }`}
                 >
                   <span>{option}</span>
@@ -205,8 +205,8 @@ export function ProfileDetailsSection() {
                     aria-hidden="true"
                     className={`h-2 w-2 rounded-none border ${
                       selected
-                        ? "border-[#C8A96A] bg-[#C8A96A]"
-                        : "border-[#F3EFE6]/30 bg-transparent"
+                        ? "border-champagne bg-champagne"
+                        : "border-ivory/30 bg-transparent"
                     }`}
                   />
                 </button>
@@ -218,7 +218,7 @@ export function ProfileDetailsSection() {
         {profileError && (
           <p
             role="alert"
-            className="border-l border-[#C8A96A] pl-3 text-xs font-light text-[#E3A5B0]"
+            className="border-l border-champagne pl-3 text-xs font-light text-[#E3A5B0]"
           >
             {profileError}
           </p>
@@ -227,7 +227,7 @@ export function ProfileDetailsSection() {
         {profileSaved && (
           <p
             role="status"
-            className="inline-flex items-center gap-2 border-l border-[#C8A96A] pl-3 text-xs font-light text-[#C8A96A]"
+            className="inline-flex items-center gap-2 border-l border-champagne pl-3 text-xs font-light text-champagne"
           >
             <Check className="h-3.5 w-3.5" strokeWidth={1.8} />
             <span>Your atelier profile details have been saved.</span>
@@ -238,7 +238,7 @@ export function ProfileDetailsSection() {
           <button
             type="submit"
             disabled={savingProfile}
-            className="rounded-none bg-[#F3EFE6] px-8 py-4 text-[11px] font-sans font-medium uppercase tracking-[0.22em] text-[#0D0B09] transition-colors duration-300 hover:bg-[#C8A96A] inline-flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-65 disabled:cursor-not-allowed"
+            className="rounded-none bg-ivory px-8 py-4 text-[11px] font-sans font-medium uppercase tracking-[0.22em] text-obsidian transition-colors duration-300 hover:bg-champagne inline-flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-65 disabled:cursor-not-allowed"
           >
             {savingProfile ? (
               <>
@@ -253,16 +253,16 @@ export function ProfileDetailsSection() {
       </form>
 
       {/* Secondary Change Password Hairline Toggle Section */}
-      <div className="mt-14 border-t border-[#F3EFE6]/12 pt-10">
+      <div className="mt-14 border-t border-ivory/12 pt-10">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#9A9288]">
+            <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-muted">
               SECURITY CREDENTIALS
             </p>
-            <h3 className="mt-1.5 font-serif text-2xl font-normal text-[#F3EFE6]">
+            <h3 className="mt-1.5 font-serif text-2xl font-normal text-ivory">
               Password &amp; Access
             </h3>
-            <p className="mt-1 text-xs font-light text-[#9A9288]">
+            <p className="mt-1 text-xs font-light text-muted">
               Update the private passphrase linked to your Aire Bliss account.
             </p>
           </div>
@@ -271,7 +271,7 @@ export function ProfileDetailsSection() {
             type="button"
             aria-expanded={passwordOpen}
             onClick={togglePasswordSection}
-            className="self-start sm:self-center shrink-0 rounded-none border border-[#F3EFE6]/20 px-5 py-3 text-[10px] font-sans uppercase tracking-[0.2em] text-[#F3EFE6] hover:border-[#C8A96A] hover:text-[#C8A96A] transition-colors cursor-pointer"
+            className="self-start sm:self-center shrink-0 rounded-none border border-ivory/20 px-5 py-3 text-[10px] font-sans uppercase tracking-[0.2em] text-ivory hover:border-champagne hover:text-champagne transition-colors cursor-pointer"
           >
             {passwordOpen ? "CLOSE" : "CHANGE PASSWORD"}
           </button>
@@ -281,7 +281,7 @@ export function ProfileDetailsSection() {
           <form
             onSubmit={handlePasswordSubmit}
             noValidate
-            className="mt-8 border-t border-[#F3EFE6]/10 pt-8 space-y-7"
+            className="mt-8 border-t border-ivory/10 pt-8 space-y-7"
           >
             <PasswordHairlineInput
               id="account-current-password"
@@ -327,7 +327,7 @@ export function ProfileDetailsSection() {
             {passwordError && (
               <p
                 role="alert"
-                className="border-l border-[#C8A96A] pl-3 text-xs font-light text-[#E3A5B0]"
+                className="border-l border-champagne pl-3 text-xs font-light text-[#E3A5B0]"
               >
                 {passwordError}
               </p>
@@ -336,7 +336,7 @@ export function ProfileDetailsSection() {
             {passwordSaved && (
               <p
                 role="status"
-                className="inline-flex items-center gap-2 border-l border-[#C8A96A] pl-3 text-xs font-light text-[#C8A96A]"
+                className="inline-flex items-center gap-2 border-l border-champagne pl-3 text-xs font-light text-champagne"
               >
                 <Check className="h-3.5 w-3.5" strokeWidth={1.8} />
                 <span>Your password has been updated.</span>
@@ -347,7 +347,7 @@ export function ProfileDetailsSection() {
               <button
                 type="submit"
                 disabled={savingPassword}
-                className="rounded-none border border-[#C8A96A] bg-transparent px-7 py-3.5 text-[11px] font-sans uppercase tracking-[0.2em] text-[#C8A96A] hover:bg-[#C8A96A] hover:text-[#0D0B09] transition-colors inline-flex items-center gap-2.5 cursor-pointer disabled:opacity-65"
+                className="rounded-none border border-champagne bg-transparent px-7 py-3.5 text-[11px] font-sans uppercase tracking-[0.2em] text-champagne hover:bg-champagne hover:text-obsidian transition-colors inline-flex items-center gap-2.5 cursor-pointer disabled:opacity-65"
               >
                 {savingPassword ? (
                   <>

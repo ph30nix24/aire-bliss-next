@@ -73,11 +73,11 @@ export function LoginClient() {
           : "Sign in to access your fragrance wardrobe, saved addresses, and orders."
       }
       footer={
-        <p className="text-xs font-light text-[#9A9288]">
+        <p className="text-xs font-light text-muted">
           New to Aire Bliss?{" "}
           <Link
             href="/signup"
-            className="ml-1.5 border-b border-[#C8A96A]/70 pb-0.5 text-[11px] font-sans uppercase tracking-[0.18em] text-[#C8A96A] hover:border-[#F3EFE6] hover:text-[#F3EFE6] transition-colors"
+            className="ml-1.5 border-b border-champagne/70 pb-0.5 text-[11px] font-sans uppercase tracking-[0.18em] text-champagne hover:border-ivory hover:text-ivory transition-colors"
           >
             Create an Account
           </Link>
@@ -85,11 +85,11 @@ export function LoginClient() {
       }
     >
       {recoveryMode && recoverySent ? (
-        <div className="space-y-6 border-t border-[#F3EFE6]/12 pt-6">
-          <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]">
+        <div className="space-y-6 border-t border-ivory/12 pt-6">
+          <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-champagne">
             DISPATCHED TO {email.trim().toUpperCase()}
           </p>
-          <p className="text-sm font-light leading-relaxed text-[#F3EFE6]/90">
+          <p className="text-sm font-light leading-relaxed text-ivory/90">
             If an atelier profile matches this address, instructions to reset
             your password have been sent to your inbox.
           </p>
@@ -100,7 +100,7 @@ export function LoginClient() {
               setRecoverySent(false);
               setErrorMsg(null);
             }}
-            className="border-b border-[#F3EFE6]/45 pb-1 text-[11px] font-sans uppercase tracking-[0.2em] text-[#F3EFE6] hover:border-[#C8A96A] hover:text-[#C8A96A] transition-colors cursor-pointer"
+            className="border-b border-ivory/45 pb-1 text-[11px] font-sans uppercase tracking-[0.2em] text-ivory hover:border-champagne hover:text-champagne transition-colors cursor-pointer"
           >
             ← RETURN TO SIGN IN
           </button>
@@ -153,7 +153,7 @@ export function LoginClient() {
                     setErrorMsg(null);
                   }}
                   aria-label="Forgot Password?"
-                  className="border-b border-[#F3EFE6]/30 pb-0.5 text-[10px] font-sans uppercase tracking-[0.2em] text-[#9A9288] hover:border-[#C8A96A] hover:text-[#C8A96A] transition-colors cursor-pointer"
+                  className="border-b border-ivory/30 pb-0.5 text-[10px] font-sans uppercase tracking-[0.2em] text-muted hover:border-champagne hover:text-champagne transition-colors cursor-pointer"
                 >
                   FORGOT PASSWORD?
                 </button>
@@ -164,7 +164,7 @@ export function LoginClient() {
           {errorMsg && (
             <p
               role="alert"
-              className="border-l border-[#C8A96A] pl-3 text-xs font-light text-[#E3A5B0]"
+              className="border-l border-champagne pl-3 text-xs font-light text-[#E3A5B0]"
             >
               {errorMsg}
             </p>
@@ -186,7 +186,7 @@ export function LoginClient() {
                   setRecoveryMode(false);
                   setErrorMsg(null);
                 }}
-                className="block text-[10px] font-sans uppercase tracking-[0.2em] text-[#9A9288] hover:text-[#F3EFE6] transition-colors cursor-pointer"
+                className="block text-[10px] font-sans uppercase tracking-[0.2em] text-muted hover:text-ivory transition-colors cursor-pointer"
               >
                 ← BACK TO SIGN IN
               </button>

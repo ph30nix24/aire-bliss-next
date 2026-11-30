@@ -145,16 +145,16 @@ export function SavedAddressesSection() {
       {/* Header Row */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
         <div>
-          <p className="text-[10px] font-sans uppercase tracking-[0.24em] text-[#C8A96A]">
+          <p className="text-[10px] font-sans uppercase tracking-[0.24em] text-champagne">
             03 / DELIVERY LEDGER
           </p>
           <h2
             id="account-addresses-heading"
-            className="mt-2 font-serif text-3xl sm:text-4xl font-normal tracking-[-0.01em] text-[#F3EFE6]"
+            className="mt-2 font-serif text-3xl sm:text-4xl font-normal tracking-[-0.01em] text-ivory"
           >
             Saved Addresses
           </h2>
-          <p className="mt-2.5 text-sm font-light leading-relaxed text-[#9A9288]">
+          <p className="mt-2.5 text-sm font-light leading-relaxed text-muted">
             Manage private courier destinations for numbered small-batch
             dispatches.
           </p>
@@ -163,7 +163,7 @@ export function SavedAddressesSection() {
         <button
           type="button"
           onClick={openAddDrawer}
-          className="self-start sm:self-auto shrink-0 rounded-none border border-[#F3EFE6]/25 px-5 py-3 text-[10px] font-sans uppercase tracking-[0.2em] text-[#F3EFE6] hover:border-[#C8A96A] hover:text-[#C8A96A] transition-colors cursor-pointer"
+          className="self-start sm:self-auto shrink-0 rounded-none border border-ivory/25 px-5 py-3 text-[10px] font-sans uppercase tracking-[0.2em] text-ivory hover:border-champagne hover:text-champagne transition-colors cursor-pointer"
         >
           + ADD NEW ADDRESS
         </button>
@@ -171,21 +171,21 @@ export function SavedAddressesSection() {
 
       {/* 2-Column Grid of Sharp 1px Hairline Frames */}
       {addresses.length === 0 ? (
-        <div className="mt-10 border-y border-[#F3EFE6]/12 py-20">
-          <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]">
+        <div className="mt-10 border-y border-ivory/12 py-20">
+          <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-champagne">
             NO ADDRESSES ON FILE
           </p>
-          <h3 className="mt-3 font-serif text-3xl font-normal text-[#F3EFE6]">
+          <h3 className="mt-3 font-serif text-3xl font-normal text-ivory">
             Add a delivery destination
           </h3>
-          <p className="mt-2.5 max-w-md text-sm font-light leading-relaxed text-[#9A9288]">
+          <p className="mt-2.5 max-w-md text-sm font-light leading-relaxed text-muted">
             Inscribe your primary residence or studio address for faster atelier
             dispatch.
           </p>
           <button
             type="button"
             onClick={openAddDrawer}
-            className="mt-8 rounded-none bg-[#F3EFE6] px-7 py-4 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-[#0D0B09] hover:bg-[#C8A96A] transition-colors cursor-pointer"
+            className="mt-8 rounded-none bg-ivory px-7 py-4 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-obsidian hover:bg-champagne transition-colors cursor-pointer"
           >
             + ADD NEW ADDRESS
           </button>
@@ -195,43 +195,43 @@ export function SavedAddressesSection() {
           {addresses.map((address) => (
             <article
               key={address.id}
-              className={`rounded-none border border-[#F3EFE6]/12 p-6 flex flex-col justify-between bg-transparent ${
-                address.isDefault ? "border-t-2 border-t-[#C8A96A]" : ""
+              className={`rounded-none border border-ivory/12 p-6 flex flex-col justify-between bg-transparent ${
+                address.isDefault ? "border-t-2 border-t-champagne" : ""
               }`}
             >
               <div>
                 <div className="flex items-baseline justify-between gap-4">
-                  <span className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#9A9288]">
+                  <span className="text-[10px] font-sans uppercase tracking-[0.22em] text-muted">
                     {address.type.toUpperCase()}
                   </span>
                   {address.isDefault && (
-                    <span className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]">
+                    <span className="text-[10px] font-sans uppercase tracking-[0.22em] text-champagne">
                       DEFAULT
                     </span>
                   )}
                 </div>
 
-                <h3 className="mt-4 font-serif text-xl font-normal text-[#F3EFE6]">
+                <h3 className="mt-4 font-serif text-xl font-normal text-ivory">
                   {address.fullName}
                 </h3>
 
-                <p className="mt-2.5 text-sm font-light leading-relaxed text-[#9A9288]">
+                <p className="mt-2.5 text-sm font-light leading-relaxed text-muted">
                   {address.street}
                   <br />
                   {address.city}, {address.state} — {address.pinCode}
                 </p>
 
-                <p className="mt-3 text-xs font-sans tracking-[0.14em] text-[#9A9288] tabular-nums">
+                <p className="mt-3 text-xs font-sans tracking-[0.14em] text-muted tabular-nums">
                   {address.phone}
                 </p>
               </div>
 
               {/* Plain Uppercase Text Actions */}
-              <div className="mt-6 pt-4 border-t border-[#F3EFE6]/10 flex flex-wrap items-center gap-6">
+              <div className="mt-6 pt-4 border-t border-ivory/10 flex flex-wrap items-center gap-6">
                 <button
                   type="button"
                   onClick={() => openEditDrawer(address)}
-                  className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#F3EFE6] hover:text-[#C8A96A] transition-colors cursor-pointer"
+                  className="text-[10px] font-sans uppercase tracking-[0.2em] text-ivory hover:text-champagne transition-colors cursor-pointer"
                 >
                   EDIT
                 </button>
@@ -240,7 +240,7 @@ export function SavedAddressesSection() {
                   <button
                     type="button"
                     onClick={() => setDefaultAddress(address.id)}
-                    className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#C8A96A] hover:text-[#F3EFE6] transition-colors cursor-pointer"
+                    className="text-[10px] font-sans uppercase tracking-[0.2em] text-champagne hover:text-ivory transition-colors cursor-pointer"
                   >
                     SET AS DEFAULT
                   </button>
@@ -249,7 +249,7 @@ export function SavedAddressesSection() {
                 <button
                   type="button"
                   onClick={() => handleRemove(address.id)}
-                  className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#9A9288] hover:text-[#E3A5B0] transition-colors cursor-pointer"
+                  className="text-[10px] font-sans uppercase tracking-[0.2em] text-muted hover:text-[#E3A5B0] transition-colors cursor-pointer"
                 >
                   REMOVE
                 </button>
@@ -264,7 +264,7 @@ export function SavedAddressesSection() {
         typeof document !== "undefined" &&
         createPortal(
           <div
-            className="fixed inset-0 z-[80] flex justify-end bg-[#0D0B09]/75 backdrop-blur-sm"
+            className="fixed inset-0 z-80 flex justify-end bg-obsidian/75 backdrop-blur-sm"
             onClick={() => setDrawerOpen(false)}
           >
             <aside
@@ -273,16 +273,16 @@ export function SavedAddressesSection() {
               aria-label={editingId ? "Edit Address" : "Add New Address"}
               onClick={(e) => e.stopPropagation()}
               data-lenis-prevent
-              className="relative flex h-full w-full max-w-md flex-col justify-between border-l border-[#F3EFE6]/12 bg-[#161310] text-[#F3EFE6] overflow-y-auto"
+              className="relative flex h-full w-full max-w-md flex-col justify-between border-l border-ivory/12 bg-surface text-ivory overflow-y-auto"
             >
               <div>
                 {/* Drawer Header */}
-                <div className="flex items-center justify-between border-b border-[#F3EFE6]/10 px-7 py-6">
+                <div className="flex items-center justify-between border-b border-ivory/10 px-7 py-6">
                   <div>
-                    <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]">
+                    <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-champagne">
                       DELIVERY LEDGER
                     </p>
-                    <h2 className="mt-1 font-serif text-2xl font-normal text-[#F3EFE6]">
+                    <h2 className="mt-1 font-serif text-2xl font-normal text-ivory">
                       {editingId ? "Edit Address" : "Add New Address"}
                     </h2>
                   </div>
@@ -291,7 +291,7 @@ export function SavedAddressesSection() {
                     type="button"
                     onClick={() => setDrawerOpen(false)}
                     aria-label="Close address drawer"
-                    className="p-2 border border-[#F3EFE6]/15 text-[#F3EFE6] hover:border-[#C8A96A] hover:text-[#C8A96A] transition-colors cursor-pointer"
+                    className="p-2 border border-ivory/15 text-ivory hover:border-champagne hover:text-champagne transition-colors cursor-pointer"
                   >
                     <X className="h-4 w-4" strokeWidth={1.35} />
                   </button>
@@ -385,7 +385,7 @@ export function SavedAddressesSection() {
                   <div>
                     <p
                       id="address-type-label"
-                      className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#9A9288]"
+                      className="text-[10px] font-sans uppercase tracking-[0.22em] text-muted"
                     >
                       ADDRESS TYPE
                     </p>
@@ -407,8 +407,8 @@ export function SavedAddressesSection() {
                             }
                             className={`rounded-none border px-4 py-3 text-[11px] font-sans uppercase tracking-[0.2em] transition-colors cursor-pointer ${
                               selected
-                                ? "border-[#C8A96A] bg-[#0D0B09] text-[#C8A96A]"
-                                : "border-[#F3EFE6]/15 bg-transparent text-[#9A9288] hover:border-[#F3EFE6]/35 hover:text-[#F3EFE6]"
+                                ? "border-champagne bg-obsidian text-champagne"
+                                : "border-ivory/15 bg-transparent text-muted hover:border-ivory/35 hover:text-ivory"
                             }`}
                           >
                             {typeOption}
@@ -432,7 +432,7 @@ export function SavedAddressesSection() {
                   {formError && (
                     <p
                       role="alert"
-                      className="border-l border-[#C8A96A] pl-3 text-xs font-light text-[#E3A5B0]"
+                      className="border-l border-champagne pl-3 text-xs font-light text-[#E3A5B0]"
                     >
                       {formError}
                     </p>
@@ -441,18 +441,18 @@ export function SavedAddressesSection() {
               </div>
 
               {/* Sticky Drawer Footer */}
-              <div className="sticky bottom-0 flex items-center justify-between gap-5 border-t border-[#F3EFE6]/10 bg-[#161310] px-7 py-5">
+              <div className="sticky bottom-0 flex items-center justify-between gap-5 border-t border-ivory/10 bg-surface px-7 py-5">
                 <button
                   type="button"
                   onClick={() => setDrawerOpen(false)}
-                  className="border-b border-transparent pb-0.5 text-[11px] font-sans uppercase tracking-[0.2em] text-[#9A9288] hover:border-[#F3EFE6]/50 hover:text-[#F3EFE6] transition-colors cursor-pointer"
+                  className="border-b border-transparent pb-0.5 text-[11px] font-sans uppercase tracking-[0.2em] text-muted hover:border-ivory/50 hover:text-ivory transition-colors cursor-pointer"
                 >
                   CANCEL
                 </button>
                 <button
                   type="submit"
                   form="address-drawer-form"
-                  className="flex-1 rounded-none bg-[#F3EFE6] py-3.5 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-[#0D0B09] hover:bg-[#C8A96A] transition-colors cursor-pointer"
+                  className="flex-1 rounded-none bg-ivory py-3.5 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-obsidian hover:bg-champagne transition-colors cursor-pointer"
                 >
                   {editingId ? "SAVE ADDRESS →" : "ADD ADDRESS →"}
                 </button>

@@ -180,11 +180,11 @@ export function VerifyEmailClient() {
       headlineAccent="Email"
       subtitle={`Enter the six-digit verification code sent to ${resolvedEmail}.`}
       footer={
-        <p className="text-xs font-light text-[#9A9288]">
+        <p className="text-xs font-light text-muted">
           Entered a different address?{" "}
           <Link
             href="/signup"
-            className="ml-1.5 border-b border-[#C8A96A]/70 pb-0.5 text-[11px] font-sans uppercase tracking-[0.18em] text-[#C8A96A] hover:border-[#F3EFE6] hover:text-[#F3EFE6] transition-colors"
+            className="ml-1.5 border-b border-champagne/70 pb-0.5 text-[11px] font-sans uppercase tracking-[0.18em] text-champagne hover:border-ivory hover:text-ivory transition-colors"
           >
             Return to Sign Up
           </Link>
@@ -194,7 +194,7 @@ export function VerifyEmailClient() {
       <form onSubmit={handleSubmit} noValidate className="space-y-8">
         {/* 6-Digit Architectural OTP Line */}
         <div data-auth-reveal>
-          <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#9A9288]">
+          <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-muted">
             VERIFICATION CODE
           </p>
           <div
@@ -218,10 +218,10 @@ export function VerifyEmailClient() {
                 onFocus={(e) => e.currentTarget.select()}
                 onKeyDown={(e) => handleKeyDown(idx, e)}
                 onPaste={handlePaste}
-                className={`h-14 w-11 sm:w-12 rounded-none border bg-transparent text-center font-serif text-2xl text-[#F3EFE6] tabular-nums outline-none transition-colors ${
+                className={`h-14 w-11 sm:w-12 rounded-none border bg-transparent text-center font-serif text-2xl text-ivory tabular-nums outline-none transition-colors ${
                   digit
-                    ? "border-[#C8A96A]/70"
-                    : "border-[#F3EFE6]/20 focus:border-[#C8A96A]"
+                    ? "border-champagne/70"
+                    : "border-ivory/20 focus:border-champagne"
                 }`}
               />
             ))}
@@ -234,21 +234,21 @@ export function VerifyEmailClient() {
           className="flex flex-wrap items-center justify-between gap-3"
         >
           {countdown > 0 ? (
-            <span className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#9A9288] tabular-nums">
+            <span className="text-[10px] font-sans uppercase tracking-[0.22em] text-muted tabular-nums">
               RESEND CODE IN {formattedTimer}
             </span>
           ) : (
             <button
               type="button"
               onClick={handleResend}
-              className="border-b border-[#C8A96A] pb-0.5 text-[10px] font-sans uppercase tracking-[0.22em] text-[#C8A96A] hover:border-[#F3EFE6] hover:text-[#F3EFE6] transition-colors cursor-pointer"
+              className="border-b border-champagne pb-0.5 text-[10px] font-sans uppercase tracking-[0.22em] text-champagne hover:border-ivory hover:text-ivory transition-colors cursor-pointer"
             >
               RESEND CODE
             </button>
           )}
 
           {resentNotice && (
-            <span className="text-[11px] font-light text-[#C8A96A]">
+            <span className="text-[11px] font-light text-champagne">
               Fresh code dispatched.
             </span>
           )}
@@ -257,7 +257,7 @@ export function VerifyEmailClient() {
         {errorMsg && (
           <p
             role="alert"
-            className="border-l border-[#C8A96A] pl-3 text-xs font-light text-[#E3A5B0]"
+            className="border-l border-champagne pl-3 text-xs font-light text-[#E3A5B0]"
           >
             {errorMsg}
           </p>

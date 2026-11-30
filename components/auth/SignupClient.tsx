@@ -63,11 +63,11 @@ export function SignupClient() {
       headlineAccent="Atelier"
       subtitle="Create your atelier profile to curate signature extraits, saved addresses, and small-batch dispatches."
       footer={
-        <p className="text-xs font-light text-[#9A9288]">
+        <p className="text-xs font-light text-muted">
           Already have an account?{" "}
           <Link
             href="/login"
-            className="ml-1.5 border-b border-[#C8A96A]/70 pb-0.5 text-[11px] font-sans uppercase tracking-[0.18em] text-[#C8A96A] hover:border-[#F3EFE6] hover:text-[#F3EFE6] transition-colors"
+            className="ml-1.5 border-b border-champagne/70 pb-0.5 text-[11px] font-sans uppercase tracking-[0.18em] text-champagne hover:border-ivory hover:text-ivory transition-colors"
           >
             Sign In
           </Link>
@@ -125,7 +125,7 @@ export function SignupClient() {
         {errorMsg && (
           <p
             role="alert"
-            className="border-l border-[#C8A96A] pl-3 text-xs font-light text-[#E3A5B0]"
+            className="border-l border-champagne pl-3 text-xs font-light text-[#E3A5B0]"
           >
             {errorMsg}
           </p>

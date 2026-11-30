@@ -251,11 +251,11 @@ export function ShopArchiveClient() {
   const hasActiveChips = activeFilterCount > 0 || activeCategory !== "ALL";
 
   return (
-    <div className="bg-[#0D0B09] text-[#F3EFE6]">
+    <div className="bg-obsidian text-ivory">
       {/* 1. EDITORIAL ARCHIVE HEADER (45vh) */}
       <section
         aria-label="Collection Archive Header"
-        className="relative w-full h-[45svh] min-h-[360px] max-h-[520px] overflow-hidden bg-[#0D0B09] flex items-end"
+        className="relative w-full h-[45svh] min-h-90 max-h-130 overflow-hidden bg-obsidian flex items-end"
       >
         {/* Desktop Background */}
         <div className="hidden md:block absolute inset-0">
@@ -286,27 +286,27 @@ export function ShopArchiveClient() {
         {/* Deep #0D0B09 Vignettes Melting Into Page Background */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0D0B09]/92 via-[#0D0B09]/65 to-[#0D0B09]/35"
+          className="pointer-events-none absolute inset-0 bg-linear-to-r from-obsidian/92 via-obsidian/65 to-obsidian/35"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#0D0B09]/65 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-linear-to-b from-obsidian/65 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#0D0B09] via-[#0D0B09]/55 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-linear-to-t from-obsidian via-obsidian/55 to-transparent"
         />
 
         {/* Editorial Header Copy */}
-        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-14 pb-10 sm:pb-12 pt-24">
-          <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]">
+        <div className="relative z-10 mx-auto w-full max-w-360 px-6 sm:px-10 lg:px-14 pb-10 sm:pb-12 pt-24">
+          <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-champagne">
             — THE ARCHIVE · FULL WARDROBE
           </p>
-          <h1 className="mt-3 font-serif font-normal text-[clamp(2.5rem,5vw,4.4rem)] leading-[1.02] tracking-[-0.02em] text-[#F3EFE6]">
+          <h1 className="mt-3 font-serif font-normal text-[clamp(2.5rem,5vw,4.4rem)] leading-[1.02] tracking-[-0.02em] text-ivory">
             The Complete{" "}
-            <span className="italic text-[#C8A96A]">Collection</span>
+            <span className="italic text-champagne">Collection</span>
           </h1>
-          <p className="mt-4 max-w-[560px] text-sm sm:text-[15px] font-light leading-relaxed text-[#F3EFE6]/78">
+          <p className="mt-4 max-w-140 text-sm sm:text-[15px] font-light leading-relaxed text-ivory/78">
             Discover the olfactory masterpieces of the Aire Bliss atelier—small-batch
             extraits, attars, and room fragrances.
           </p>
@@ -314,8 +314,8 @@ export function ShopArchiveClient() {
       </section>
 
       {/* 2. STICKY HORIZONTAL FILTER BAR */}
-      <div className="sticky top-[72px] z-30 bg-[#0D0B09]/90 backdrop-blur-md border-y border-[#F3EFE6]/10">
-        <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 pt-4 pb-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div className="sticky top-18 z-30 bg-obsidian/90 backdrop-blur-md border-y border-ivory/10">
+        <div className="mx-auto max-w-360 px-6 sm:px-10 lg:px-14 pt-4 pb-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           {/* Left: Text-Only Category Tabs */}
           <div
             role="tablist"
@@ -333,13 +333,13 @@ export function ShopArchiveClient() {
                   onClick={() => setActiveCategory(tab)}
                   className={`relative pb-1.5 text-[11px] font-sans uppercase tracking-[0.2em] transition-colors duration-300 cursor-pointer ${
                     isActive
-                      ? "text-[#F3EFE6]"
-                      : "text-[#9A9288] hover:text-[#F3EFE6]"
+                      ? "text-ivory"
+                      : "text-muted hover:text-ivory"
                   }`}
                 >
                   {tab}
                   <span
-                    className={`absolute left-0 bottom-0 h-[1px] bg-[#C8A96A] transition-all duration-300 ${
+                    className={`absolute left-0 bottom-0 h-px bg-champagne transition-all duration-300 ${
                       isActive ? "w-full opacity-100" : "w-0 opacity-0"
                     }`}
                   />
@@ -354,7 +354,7 @@ export function ShopArchiveClient() {
               type="button"
               onClick={openFilterDrawer}
               aria-expanded={drawerOpen}
-              className="flex items-center gap-2 rounded-none border border-[#F3EFE6]/20 px-4 py-2 text-[10px] font-sans uppercase tracking-[0.2em] text-[#F3EFE6] hover:border-[#C8A96A] hover:text-[#C8A96A] transition-colors cursor-pointer"
+              className="flex items-center gap-2 rounded-none border border-ivory/20 px-4 py-2 text-[10px] font-sans uppercase tracking-[0.2em] text-ivory hover:border-champagne hover:text-champagne transition-colors cursor-pointer"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={1.35} />
               <span>
@@ -364,7 +364,7 @@ export function ShopArchiveClient() {
               </span>
             </button>
 
-            <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#9A9288] tabular-nums">
+            <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-muted tabular-nums">
               SHOWING {String(filteredProducts.length).padStart(2, "0")}{" "}
               {filteredProducts.length === 1 ? "EDITION" : "EDITIONS"}
             </span>
@@ -376,7 +376,7 @@ export function ShopArchiveClient() {
                 aria-haspopup="listbox"
                 aria-expanded={sortOpen}
                 onClick={() => setSortOpen((prev) => !prev)}
-                className="flex items-center gap-2 border-b border-[#F3EFE6]/25 pb-1 text-[10px] font-sans uppercase tracking-[0.2em] text-[#F3EFE6] hover:border-[#C8A96A] hover:text-[#C8A96A] transition-colors cursor-pointer"
+                className="flex items-center gap-2 border-b border-ivory/25 pb-1 text-[10px] font-sans uppercase tracking-[0.2em] text-ivory hover:border-champagne hover:text-champagne transition-colors cursor-pointer"
               >
                 <span>SORT BY: {SORT_LABELS[sortBy]}</span>
                 <ChevronDown className="h-3.5 w-3.5" strokeWidth={1.35} />
@@ -386,7 +386,7 @@ export function ShopArchiveClient() {
                 <div
                   role="listbox"
                   aria-label="Sort products"
-                  className="absolute right-0 mt-2 w-52 rounded-none border border-[#F3EFE6]/15 bg-[#12100E] z-40"
+                  className="absolute right-0 mt-2 w-52 rounded-none border border-ivory/15 bg-[#12100E] z-40"
                 >
                   {(Object.keys(SORT_LABELS) as SortOption[]).map((option) => (
                     <button
@@ -398,10 +398,10 @@ export function ShopArchiveClient() {
                         setSortBy(option);
                         setSortOpen(false);
                       }}
-                      className={`block w-full px-4 py-3 text-left text-[10px] font-sans uppercase tracking-[0.2em] border-b last:border-b-0 border-[#F3EFE6]/10 transition-colors cursor-pointer ${
+                      className={`block w-full px-4 py-3 text-left text-[10px] font-sans uppercase tracking-[0.2em] border-b last:border-b-0 border-ivory/10 transition-colors cursor-pointer ${
                         sortBy === option
-                          ? "bg-[#161310] text-[#C8A96A]"
-                          : "text-[#F3EFE6]/85 hover:bg-[#161310] hover:text-[#F3EFE6]"
+                          ? "bg-surface text-champagne"
+                          : "text-ivory/85 hover:bg-surface hover:text-ivory"
                       }`}
                     >
                       {SORT_LABELS[option]}
@@ -416,13 +416,13 @@ export function ShopArchiveClient() {
 
       {/* ACTIVE FILTER STRIP */}
       {hasActiveChips && (
-        <div className="border-b border-[#F3EFE6]/10 bg-[#0D0B09]">
-          <div className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 py-3.5 flex flex-wrap items-center gap-2.5">
+        <div className="border-b border-ivory/10 bg-obsidian">
+          <div className="mx-auto max-w-360 px-6 sm:px-10 lg:px-14 py-3.5 flex flex-wrap items-center gap-2.5">
             {activeCategory !== "ALL" && (
               <button
                 type="button"
                 onClick={() => setActiveCategory("ALL")}
-                className="inline-flex items-center gap-2 rounded-none border border-[#F3EFE6]/20 px-3 py-1.5 text-[10px] font-sans uppercase tracking-[0.18em] text-[#F3EFE6] hover:border-[#C8A96A] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-none border border-ivory/20 px-3 py-1.5 text-[10px] font-sans uppercase tracking-[0.18em] text-ivory hover:border-champagne cursor-pointer"
               >
                 <span>{activeCategory}</span>
                 <span aria-hidden="true">×</span>
@@ -439,7 +439,7 @@ export function ShopArchiveClient() {
                     genders: prev.genders.filter((x) => x !== g),
                   }))
                 }
-                className="inline-flex items-center gap-2 rounded-none border border-[#F3EFE6]/20 px-3 py-1.5 text-[10px] font-sans uppercase tracking-[0.18em] text-[#F3EFE6] hover:border-[#C8A96A] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-none border border-ivory/20 px-3 py-1.5 text-[10px] font-sans uppercase tracking-[0.18em] text-ivory hover:border-champagne cursor-pointer"
               >
                 <span>{g.toUpperCase()}</span>
                 <span aria-hidden="true">×</span>
@@ -456,7 +456,7 @@ export function ShopArchiveClient() {
                     notes: prev.notes.filter((x) => x !== n),
                   }))
                 }
-                className="inline-flex items-center gap-2 rounded-none border border-[#F3EFE6]/20 px-3 py-1.5 text-[10px] font-sans uppercase tracking-[0.18em] text-[#F3EFE6] hover:border-[#C8A96A] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-none border border-ivory/20 px-3 py-1.5 text-[10px] font-sans uppercase tracking-[0.18em] text-ivory hover:border-champagne cursor-pointer"
               >
                 <span>{n.toUpperCase()}</span>
                 <span aria-hidden="true">×</span>
@@ -472,7 +472,7 @@ export function ShopArchiveClient() {
                     maxPrice: MAX_PRICE,
                   }))
                 }
-                className="inline-flex items-center gap-2 rounded-none border border-[#F3EFE6]/20 px-3 py-1.5 text-[10px] font-sans uppercase tracking-[0.18em] text-[#F3EFE6] hover:border-[#C8A96A] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-none border border-ivory/20 px-3 py-1.5 text-[10px] font-sans uppercase tracking-[0.18em] text-ivory hover:border-champagne cursor-pointer"
               >
                 <span>UP TO ₹{appliedFilters.maxPrice}</span>
                 <span aria-hidden="true">×</span>
@@ -489,7 +489,7 @@ export function ShopArchiveClient() {
                     availability: prev.availability.filter((x) => x !== av),
                   }))
                 }
-                className="inline-flex items-center gap-2 rounded-none border border-[#F3EFE6]/20 px-3 py-1.5 text-[10px] font-sans uppercase tracking-[0.18em] text-[#F3EFE6] hover:border-[#C8A96A] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-none border border-ivory/20 px-3 py-1.5 text-[10px] font-sans uppercase tracking-[0.18em] text-ivory hover:border-champagne cursor-pointer"
               >
                 <span>{av.toUpperCase()}</span>
                 <span aria-hidden="true">×</span>
@@ -499,7 +499,7 @@ export function ShopArchiveClient() {
             <button
               type="button"
               onClick={handleClearAll}
-              className="ml-2 border-b border-[#C8A96A]/60 pb-0.5 text-[10px] font-sans uppercase tracking-[0.2em] text-[#C8A96A] hover:text-[#F3EFE6] hover:border-[#F3EFE6] cursor-pointer"
+              className="ml-2 border-b border-champagne/60 pb-0.5 text-[10px] font-sans uppercase tracking-[0.2em] text-champagne hover:text-ivory hover:border-ivory cursor-pointer"
             >
               CLEAR ALL
             </button>
@@ -510,24 +510,24 @@ export function ShopArchiveClient() {
       {/* 3. FULL-WIDTH 4-COLUMN BORDERLESS PRODUCT GRID */}
       <section
         aria-label="Archive Products"
-        className="mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-14 py-16 sm:py-24 border-b border-[#F3EFE6]/12"
+        className="mx-auto max-w-360 px-6 sm:px-10 lg:px-14 py-16 sm:py-24 border-b border-ivory/12"
       >
         {filteredProducts.length === 0 ? (
           <div className="py-24 text-center">
-            <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]">
+            <p className="text-[11px] font-sans uppercase tracking-[0.22em] text-champagne">
               ARCHIVE FILTER RESULT
             </p>
-            <h2 className="mt-4 font-serif text-3xl sm:text-4xl font-normal text-[#F3EFE6]">
+            <h2 className="mt-4 font-serif text-3xl sm:text-4xl font-normal text-ivory">
               No fragrances match your selection
             </h2>
-            <p className="mt-3 text-sm font-light text-[#9A9288]">
+            <p className="mt-3 text-sm font-light text-muted">
               Adjust your olfactory notes, availability, or price ceiling to
               explore the full wardrobe.
             </p>
             <button
               type="button"
               onClick={handleClearAll}
-              className="mt-8 rounded-none bg-[#F3EFE6] px-7 py-4 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-[#0D0B09] hover:bg-[#C8A96A] transition-colors cursor-pointer"
+              className="mt-8 rounded-none bg-ivory px-7 py-4 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-obsidian hover:bg-champagne transition-colors cursor-pointer"
             >
               RESET FILTERS
             </button>
@@ -549,7 +549,7 @@ export function ShopArchiveClient() {
                   className="group flex flex-col"
                 >
                   {/* Borderless Aspect-[3/4] Studio Photo */}
-                  <div className="relative aspect-[3/4] w-full overflow-hidden rounded-none bg-[#12100E]">
+                  <div className="relative aspect-3/4 w-full overflow-hidden rounded-none bg-[#12100E]">
                     <Link
                       href={`/product/${item.id}`}
                       aria-label={`View ${item.name}`}
@@ -565,11 +565,11 @@ export function ShopArchiveClient() {
 
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D0B09]/75 via-transparent to-[#0D0B09]/45"
+                        className="pointer-events-none absolute inset-0 bg-linear-to-t from-obsidian/75 via-transparent to-obsidian/45"
                       />
 
                       {/* Subtle Top-Left Index */}
-                      <span className="pointer-events-none absolute top-3.5 left-4 z-10 text-[10px] font-sans uppercase tracking-[0.22em] text-[#F3EFE6]/85 tabular-nums">
+                      <span className="pointer-events-none absolute top-3.5 left-4 z-10 text-[10px] font-sans uppercase tracking-[0.22em] text-ivory/85 tabular-nums">
                         {displayIdx}
                       </span>
                     </Link>
@@ -585,8 +585,8 @@ export function ShopArchiveClient() {
                       }
                       className={`absolute top-3 right-3 z-20 p-2 transition-opacity duration-300 cursor-pointer ${
                         isWishlisted
-                          ? "opacity-100 text-[#C8A96A]"
-                          : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 text-[#F3EFE6]/85 hover:text-[#F3EFE6]"
+                          ? "opacity-100 text-champagne"
+                          : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 text-ivory/85 hover:text-ivory"
                       }`}
                     >
                       <Heart
@@ -603,14 +603,14 @@ export function ShopArchiveClient() {
                       <button
                         type="button"
                         onClick={() => handleQuickAdd(item.id, item.price)}
-                        className="absolute inset-x-0 bottom-0 z-20 rounded-none bg-[#F3EFE6] py-3.5 text-[10px] font-sans font-medium uppercase tracking-[0.22em] text-[#0D0B09] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:translate-y-full md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 hover:bg-[#C8A96A] cursor-pointer"
+                        className="absolute inset-x-0 bottom-0 z-20 rounded-none bg-ivory py-3.5 text-[10px] font-sans font-medium uppercase tracking-[0.22em] text-obsidian transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:translate-y-full md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 focus-visible:translate-y-0 focus-visible:opacity-100 hover:bg-champagne cursor-pointer"
                       >
                         {isAdded
                           ? "ADDED TO BAG ✓"
                           : `QUICK ADD — ₹${item.price}`}
                       </button>
                     ) : (
-                      <div className="absolute inset-x-0 bottom-0 z-20 border-t border-[#F3EFE6]/12 bg-[#161310]/95 py-3 text-center text-[10px] font-sans uppercase tracking-[0.22em] text-[#9A9288]">
+                      <div className="absolute inset-x-0 bottom-0 z-20 border-t border-ivory/12 bg-surface/95 py-3 text-center text-[10px] font-sans uppercase tracking-[0.22em] text-muted">
                         OUT OF STOCK
                       </div>
                     )}
@@ -619,19 +619,19 @@ export function ShopArchiveClient() {
                   {/* Clean Metadata Below */}
                   <Link href={`/product/${item.id}`} className="block pt-4">
                     <div className="flex items-baseline justify-between gap-3">
-                      <h2 className="font-serif text-[22px] font-normal leading-tight text-[#F3EFE6] transition-colors duration-300 group-hover:text-[#C8A96A]">
+                      <h2 className="font-serif text-[22px] font-normal leading-tight text-ivory transition-colors duration-300 group-hover:text-champagne">
                         {item.name}
                       </h2>
                       <div className="flex items-baseline gap-2 shrink-0 tabular-nums">
-                        <span className="font-serif text-lg text-[#F3EFE6]">
+                        <span className="font-serif text-lg text-ivory">
                           ₹{item.price}
                         </span>
-                        <span className="font-serif text-sm text-[#9A9288] line-through">
+                        <span className="font-serif text-sm text-muted line-through">
                           ₹{item.compareAtPrice}
                         </span>
                       </div>
                     </div>
-                    <p className="mt-1.5 text-[10px] font-sans uppercase tracking-[0.18em] text-[#9A9288] truncate">
+                    <p className="mt-1.5 text-[10px] font-sans uppercase tracking-[0.18em] text-muted truncate">
                       {item.notesLine}
                     </p>
                   </Link>
@@ -647,7 +647,7 @@ export function ShopArchiveClient() {
         typeof document !== "undefined" &&
         createPortal(
           <div
-            className="fixed inset-0 z-[80] flex justify-end bg-[#0D0B09]/75 backdrop-blur-sm"
+            className="fixed inset-0 z-80 flex justify-end bg-obsidian/75 backdrop-blur-sm"
             onClick={() => setDrawerOpen(false)}
           >
           <aside
@@ -656,16 +656,16 @@ export function ShopArchiveClient() {
             aria-label="Filter collection"
             onClick={(e) => e.stopPropagation()}
             data-lenis-prevent
-            className="relative flex h-full w-full max-w-md flex-col justify-between border-l border-[#F3EFE6]/10 bg-[#12100E] text-[#F3EFE6] overflow-y-auto"
+            className="relative flex h-full w-full max-w-md flex-col justify-between border-l border-ivory/10 bg-[#12100E] text-ivory overflow-y-auto"
           >
             <div>
               {/* Drawer Header */}
-              <div className="flex items-center justify-between border-b border-[#F3EFE6]/10 px-7 py-6">
+              <div className="flex items-center justify-between border-b border-ivory/10 px-7 py-6">
                 <div>
-                  <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#C8A96A]">
+                  <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-champagne">
                     ATELIER ARCHIVE
                   </p>
-                  <h2 className="mt-1 font-serif text-2xl font-normal text-[#F3EFE6]">
+                  <h2 className="mt-1 font-serif text-2xl font-normal text-ivory">
                     Refine Wardrobe
                   </h2>
                 </div>
@@ -674,17 +674,17 @@ export function ShopArchiveClient() {
                   type="button"
                   onClick={() => setDrawerOpen(false)}
                   aria-label="Close filter drawer"
-                  className="p-2 border border-[#F3EFE6]/15 text-[#F3EFE6] hover:border-[#C8A96A] hover:text-[#C8A96A] transition-colors cursor-pointer"
+                  className="p-2 border border-ivory/15 text-ivory hover:border-champagne hover:text-champagne transition-colors cursor-pointer"
                 >
                   <X className="h-4 w-4" strokeWidth={1.35} />
                 </button>
               </div>
 
               {/* Hairline-Separated Filter Groups */}
-              <div className="divide-y divide-[#F3EFE6]/10 px-7">
+              <div className="divide-y divide-ivory/10 px-7">
                 {/* 1. Gender */}
                 <div className="py-6">
-                  <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#9A9288]">
+                  <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-muted">
                     GENDER
                   </p>
                   <div className="mt-4 space-y-3">
@@ -697,13 +697,13 @@ export function ShopArchiveClient() {
                           role="checkbox"
                           aria-checked={checked}
                           onClick={() => toggleDraftGender(gender)}
-                          className="flex w-full items-center gap-3.5 text-left text-xs font-sans uppercase tracking-[0.18em] text-[#F3EFE6] hover:text-[#C8A96A] transition-colors cursor-pointer"
+                          className="flex w-full items-center gap-3.5 text-left text-xs font-sans uppercase tracking-[0.18em] text-ivory hover:text-champagne transition-colors cursor-pointer"
                         >
                           <span
                             className={`flex h-4 w-4 items-center justify-center rounded-none border transition-colors ${
                               checked
-                                ? "border-[#C8A96A] bg-[#C8A96A] text-[#0D0B09]"
-                                : "border-[#F3EFE6]/30 bg-transparent"
+                                ? "border-champagne bg-champagne text-obsidian"
+                                : "border-ivory/30 bg-transparent"
                             }`}
                           >
                             {checked && (
@@ -719,7 +719,7 @@ export function ShopArchiveClient() {
 
                 {/* 2. Olfactory Notes */}
                 <div className="py-6">
-                  <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#9A9288]">
+                  <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-muted">
                     OLFACTORY NOTES
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2.5">
@@ -733,8 +733,8 @@ export function ShopArchiveClient() {
                           onClick={() => toggleDraftNote(note)}
                           className={`rounded-none border px-3.5 py-2 text-[10px] font-sans uppercase tracking-[0.18em] transition-colors cursor-pointer ${
                             active
-                              ? "border-[#C8A96A] bg-[#161310] text-[#F3EFE6]"
-                              : "border-[#F3EFE6]/15 bg-transparent text-[#9A9288] hover:border-[#F3EFE6]/35 hover:text-[#F3EFE6]"
+                              ? "border-champagne bg-surface text-ivory"
+                              : "border-ivory/15 bg-transparent text-muted hover:border-ivory/35 hover:text-ivory"
                           }`}
                         >
                           {note}
@@ -747,10 +747,10 @@ export function ShopArchiveClient() {
                 {/* 3. Price Range */}
                 <div className="py-6">
                   <div className="flex items-baseline justify-between">
-                    <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#9A9288]">
+                    <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-muted">
                       PRICE RANGE
                     </p>
-                    <p className="font-serif text-lg text-[#F3EFE6] tabular-nums">
+                    <p className="font-serif text-lg text-ivory tabular-nums">
                       ₹{MIN_PRICE} — ₹{draftFilters.maxPrice.toLocaleString("en-IN")}
                     </p>
                   </div>
@@ -773,7 +773,7 @@ export function ShopArchiveClient() {
                       }
                       className="atelier-range"
                     />
-                    <div className="mt-2 flex justify-between text-[10px] font-sans uppercase tracking-[0.18em] text-[#9A9288] tabular-nums">
+                    <div className="mt-2 flex justify-between text-[10px] font-sans uppercase tracking-[0.18em] text-muted tabular-nums">
                       <span>₹{MIN_PRICE}</span>
                       <span>₹1,500</span>
                     </div>
@@ -782,7 +782,7 @@ export function ShopArchiveClient() {
 
                 {/* 4. Availability */}
                 <div className="py-6">
-                  <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-[#9A9288]">
+                  <p className="text-[10px] font-sans uppercase tracking-[0.22em] text-muted">
                     AVAILABILITY
                   </p>
                   <div className="mt-4 space-y-3">
@@ -796,13 +796,13 @@ export function ShopArchiveClient() {
                           role="checkbox"
                           aria-checked={checked}
                           onClick={() => toggleDraftAvailability(status)}
-                          className="flex w-full items-center gap-3.5 text-left text-xs font-sans uppercase tracking-[0.18em] text-[#F3EFE6] hover:text-[#C8A96A] transition-colors cursor-pointer"
+                          className="flex w-full items-center gap-3.5 text-left text-xs font-sans uppercase tracking-[0.18em] text-ivory hover:text-champagne transition-colors cursor-pointer"
                         >
                           <span
                             className={`flex h-4 w-4 items-center justify-center rounded-none border transition-colors ${
                               checked
-                                ? "border-[#C8A96A] bg-[#C8A96A] text-[#0D0B09]"
-                                : "border-[#F3EFE6]/30 bg-transparent"
+                                ? "border-champagne bg-champagne text-obsidian"
+                                : "border-ivory/30 bg-transparent"
                             }`}
                           >
                             {checked && (
@@ -819,18 +819,18 @@ export function ShopArchiveClient() {
             </div>
 
             {/* Sticky Drawer Footer */}
-            <div className="sticky bottom-0 flex items-center justify-between gap-5 border-t border-[#F3EFE6]/10 bg-[#12100E] px-7 py-5">
+            <div className="sticky bottom-0 flex items-center justify-between gap-5 border-t border-ivory/10 bg-[#12100E] px-7 py-5">
               <button
                 type="button"
                 onClick={handleClearAll}
-                className="border-b border-transparent pb-0.5 text-[11px] font-sans uppercase tracking-[0.2em] text-[#9A9288] hover:border-[#F3EFE6]/50 hover:text-[#F3EFE6] transition-colors cursor-pointer"
+                className="border-b border-transparent pb-0.5 text-[11px] font-sans uppercase tracking-[0.2em] text-muted hover:border-ivory/50 hover:text-ivory transition-colors cursor-pointer"
               >
                 CLEAR ALL
               </button>
               <button
                 type="button"
                 onClick={handleApplyFilters}
-                className="flex-1 rounded-none bg-[#F3EFE6] py-3.5 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-[#0D0B09] hover:bg-[#C8A96A] transition-colors cursor-pointer"
+                className="flex-1 rounded-none bg-ivory py-3.5 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-obsidian hover:bg-champagne transition-colors cursor-pointer"
               >
                 APPLY FILTERS
               </button>

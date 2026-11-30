@@ -13,12 +13,12 @@ export const metadata: Metadata = {
 
 export default function AccountPage() {
   return (
-    <div className="relative bg-[#0D0B09] text-[#F3EFE6]">
+    <div className="relative bg-obsidian text-ivory">
       <Navbar />
 
-      <main className="relative z-10 bg-[#0D0B09]">
+      <main className="relative z-10 bg-obsidian">
         <Suspense
-          fallback={<div className="min-h-[100svh] w-full bg-[#0D0B09]" />}
+          fallback={<div className="min-h-svh w-full bg-obsidian" />}
         >
           <AccountClient />
         </Suspense>
